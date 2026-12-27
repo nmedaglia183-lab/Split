@@ -18,11 +18,13 @@
 #receiptImport{margin:0 0 12px}.import-dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:90dvh;overflow:auto;color:var(--ink);background:#fff;box-shadow:0 20px 64px #10223840}.import-dialog::backdrop{background:#10223880}.import-inner{padding:18px;display:grid;gap:12px}.import-inner h2,.import-inner h3,.import-inner p{margin:0}.import-inner textarea{min-height:110px;resize:vertical;width:100%;font:13px/1.5 ui-monospace,monospace}.import-inner .btn{width:100%;margin:0}.import-entry{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px}.import-entry input{min-width:0;width:100%}.import-entry .field{min-width:0}.import-three{display:grid;grid-template-columns:.6fr 1fr 1fr;gap:7px}.import-three .field span{font-size:12px}.import-choices{display:grid;gap:8px}.import-choices label,.import-approval{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px}.import-choices input,.import-approval input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--blue);margin:3px 0 0}.import-warning{padding:10px;border-radius:10px;background:#fff4e5;color:#805012;overflow-wrap:anywhere}.import-status{padding:12px;border-radius:10px;background:var(--soft);overflow-wrap:anywhere}.import-status[data-error="true"]{background:#fff0ef;color:var(--error)}.import-status[data-error="false"]{color:var(--blue)}.import-preview-list{display:grid;gap:8px}.import-dialog a{color:var(--blue);text-align:center;text-decoration:underline}.import-mini{font-size:12px;color:var(--muted)}.import-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.import-row-head .iconbtn{margin:0}.import-dialog [hidden]{display:none!important}
 #itemToolbar{margin:0 0 10px;gap:8px;flex-wrap:wrap}#itemAssignmentCount{font-size:13px;color:var(--muted)}#itemToggleAll{border:0;background:none;color:var(--blue);font-weight:650;font-size:13px;min-height:44px;padding:8px 0;text-align:right}.item-summary .tick.pending{color:var(--muted);font-weight:500}.item-summary .pending-label{color:var(--muted);font-weight:600}.item-summary:focus-visible,#itemToggleAll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .discount-row{grid-template-columns:minmax(0,1fr) auto}.discount-row .two{min-width:0;gap:7px}.discount-row select{min-width:0}.discount-row .field span{font-size:12px}.discount-label{font-size:12px;color:var(--muted)}
+
+.import-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}.import-toolbar h3{font-size:16px}.import-toolbar .btn,.import-entry .btn,.import-totals .btn{width:auto}.import-toolbar .btn{min-height:44px;padding:7px 10px;font-size:13px}.import-filter{display:grid;grid-template-columns:1fr 1fr;gap:6px}.import-filter .btn{padding:9px 5px;font-size:13px}.import-filter .btn[aria-pressed=true]{color:var(--blue);background:var(--soft);border-color:var(--accent)}.import-progress{height:5px;background:var(--line);border-radius:5px;overflow:hidden}.import-progress span{display:block;background:var(--accent);height:100%;border-radius:5px}.import-entry{padding:0;gap:0;overflow:hidden}.import-entry[data-invalid=true]{border-color:#c76b63}.import-compact-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:10px}.import-compact-info{min-width:0;overflow-wrap:anywhere}.import-compact-info strong{display:block;font-size:14px}.import-compact-info small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.import-compact-info small[data-state=invalid]{color:var(--error)}.import-compact-info small[data-state=assigned]{color:var(--blue)}.import-compact-head .money{font-size:14px;font-weight:700;white-space:nowrap}.import-edit-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:7px 9px;border:1px solid #A8C1DB;background:white;border-radius:9px;color:var(--blue);font-size:13px;font-weight:650;white-space:nowrap}.import-edit-btn svg{width:14px;height:14px;flex:none}.import-editor{display:grid;gap:10px;padding:10px;border-top:1px solid var(--line);background:#fff}.import-editor .btn{width:100%}.import-editor .discount-link{width:auto}.import-editor .item-title{margin:0}.import-editor .import-remove{width:auto;justify-self:end;color:var(--error);font-size:13px;padding:7px 12px;min-height:44px}.import-totals{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}.import-totals .line{gap:8px;align-items:baseline}.import-totals .line span:first-child{min-width:0;overflow-wrap:anywhere}.import-totals .line strong{font-variant-numeric:tabular-nums;white-space:nowrap}.import-totals details summary{cursor:pointer;color:var(--blue);font-weight:650;padding:9px 0;min-height:44px}.import-totals details[open] summary{margin-bottom:7px}.import-totals .totalLine{border-top:1px solid var(--line);padding-top:8px;font-size:17px}.import-status{font-size:13px}.import-status strong{font-size:15px}.import-status[data-error=false][data-match=true]{background:#EAF5EC;color:#246A39}.import-empty{font-size:13px;color:var(--muted);text-align:center;padding:12px}.import-inner{padding:14px}.import-dialog{overscroll-behavior:contain}@media(max-width:350px){.import-inner{padding:10px}.import-compact-head{gap:6px;padding:8px}.import-edit-btn{padding:6px}.import-compact-head .money{font-size:13px}.import-editor{padding:8px}}
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Split the bill.</p></div><div class="brand-actions"><button type="button" id="reset" class="new-bill">Start a new bill</button><span class="version">V1.3.0</span></div></header>
+<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Split the bill.</p></div><div class="brand-actions"><button type="button" id="reset" class="new-bill">Start a new bill</button><span class="version">V1.3.1</span></div></header>
 <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="line step-status"><div id="stepLabel" aria-live="polite"></div><span id="draftStatus" role="status"></span></div>
 <section class="section" id="section1"><button class="head" data-open="1" aria-controls="panel1"><span class="stepnum">1</span><span><strong>People</strong><small id="sub1">Who's at the table?</small></span><span class="chev">⌄</span></button><div class="panel" id="panel1">
@@ -65,19 +67,22 @@
 <div id="importPasteError" class="notice" role="alert"></div><button id="importParse" class="btn primary" type="button">Review receipt</button>
 </div>
 <div id="importPreview" class="stack" hidden>
-<p class="hint">Compare with the original receipt. Edit any incorrect or missing values before confirming.</p>
+<p class="hint">Compare with the receipt. Edit to correct amounts or assign people now; you can also assign them after importing.</p>
 <div id="importChoices" class="import-choices" hidden>
 <label><input type="radio" name="importMode" value="append"><span><strong>Add to current items</strong><br><small>Same receipt only. Remove any imported lines already entered.</small></span></label>
 <label><input type="radio" name="importMode" value="replace"><span><strong>Replace all items</strong><br><small>Existing items and their assignments will be removed.</small></span></label>
 </div>
 <label class="field"><span>Bill name (optional)</span><input id="importMerchant" maxlength="60"></label>
-<div id="importRows" class="import-preview-list"></div>
+<div class="import-toolbar"><h3>Imported items</h3><button type="button" class="btn outline" id="importToggleAll" aria-controls="importRows">Expand all</button></div>
+<div id="importAssignmentCount" class="import-mini" aria-live="polite"></div><div class="import-progress" aria-hidden="true"><span id="importProgressBar"></span></div>
+<div class="import-filter" role="group" aria-label="Filter imported items"><button type="button" class="btn" id="importFilterAll" aria-pressed="true">All</button><button type="button" class="btn" id="importFilterPending" aria-pressed="false">Unassigned</button></div>
+<div id="importRows" class="import-preview-list"></div><p class="import-empty" id="importEmpty" hidden>No unassigned items.</p>
 <button id="importAdd" class="btn outline" type="button">+ Add missing item</button>
-<div class="two"><label class="field"><span>Bill discount type</span><select id="importBillDiscountMode"><option value="amount">Amount ($)</option><option value="percent">Percentage (%)</option></select></label><label class="field"><span id="importBillDiscountLabel">Bill discount ($)</span><input id="importBillDiscount" inputmode="decimal"></label></div>
+<div class="import-totals"><h3>Receipt totals</h3><div id="importFinancialSummary" class="stack"></div><details id="importAmounts"><summary>Edit receipt amounts</summary><div class="stack"><div class="two"><label class="field"><span>Bill discount type</span><select id="importBillDiscountMode"><option value="amount">Amount ($)</option><option value="percent">Percentage (%)</option></select></label><label class="field"><span id="importBillDiscountLabel">Bill discount ($)</span><input id="importBillDiscount" inputmode="decimal"></label></div>
 <p class="import-mini">Only a discount applied to the whole receipt, after individual item discounts. Do not enter the same discount twice.</p>
 <div class="two"><label class="field"><span>Receipt subtotal after discounts ($)</span><input id="importSubtotal" inputmode="decimal"></label><label class="field"><span>Receipt tax ($)</span><input id="importTax" inputmode="decimal"></label></div>
 <div class="two"><label class="field"><span>Receipt tip ($)</span><input id="importTip" inputmode="decimal"></label><label class="field"><span>Receipt total ($)</span><input id="importTotal" inputmode="decimal"></label></div>
-<div id="importWarnings" class="import-warning" hidden></div>
+</div></details></div><div id="importWarnings" class="import-warning" hidden></div>
 <div id="importStatus" class="import-status" role="status" aria-live="polite"></div>
 <label id="importApproveWrap" class="import-approval" hidden><input type="checkbox" id="importApprove"><span>I reviewed the warnings and/or authorize the displayed one-cent difference.</span></label>
 <button id="importConfirm" class="btn primary" type="button" disabled>Confirm import</button>
@@ -385,6 +390,10 @@ function discountControls(x){
   const percent=x.discountMode==="percent";
   return x.hasDiscount?'<div class="discount-row"><div class="two"><label class="field"><span>Discount type</span><select data-discount-mode="'+x.id+'"><option value="amount" '+(!percent?'selected':'')+'>Amount ($)</option><option value="percent" '+(percent?'selected':'')+'>Percentage (%)</option></select></label><label class="field"><span data-discount-label="'+x.id+'">'+(percent?'Discount (%)':'Discount each ($)')+'</span><input data-discount-value="'+x.id+'" inputmode="decimal" placeholder="0.00" value="'+safe(x.discount)+'"></label></div><button class="iconbtn" data-remove-discount="'+x.id+'" aria-label="Remove discount">×</button></div>':'<button class="discount-link" data-add-discount="'+x.id+'">+ Add discount</button>';
 }
+function itemEditorBody(x){
+    const isUnits=x.mode==="units",a=people.map(p=>'<div class="unit-row"><strong>'+safe(p.name.trim()||"Unnamed")+'</strong><button class="iconbtn" data-unit="-1" data-person-id="'+p.id+'" data-for="'+x.id+'" aria-label="One less for '+safe(p.name)+'">−</button><span class="unit-count" data-count="'+p.id+'">'+(x.units[p.id]||0)+'</span><button class="iconbtn" data-unit="1" data-person-id="'+p.id+'" data-for="'+x.id+'" aria-label="One more for '+safe(p.name)+'">+</button></div>').join("");
+    return '<label class="field"><span>Item name</span><input data-item-name="'+x.id+'" placeholder="e.g. Beer" maxlength="200" value="'+safe(x.name)+'"></label><div class="price-qty"><label class="field"><span>Quantity</span><input data-quantity="'+x.id+'" inputmode="numeric" type="number" min="1" max="999" step="1" value="'+safe(x.quantity)+'"></label><label class="field"><span>Price each ($)</span><input data-item-price="'+x.id+'" inputmode="decimal" placeholder="0.00" value="'+safe(x.price)+'"></label></div>'+discountControls(x)+'<div class="unit-total" id="lineTotal'+x.id+'"></div><div class="field"><span>How should we split it?</span><div class="choice" role="group" aria-label="How should we split it?"><button class="btn" data-mode="shared" data-for="'+x.id+'" aria-pressed="'+!isUnits+'">Split equally</button><button class="btn" data-mode="units" data-for="'+x.id+'" aria-pressed="'+isUnits+'">By quantity</button></div></div><div class="field">'+(isUnits?'<span>How many did each person have?</span>'+a:'<span>Who had it?</span><button class="chip everyone" data-everyone="'+x.id+'" aria-pressed="'+(people.length>0&&x.consumers.length===people.length)+'">Everyone</button><div class="chips">'+people.map(p=>'<button class="chip" data-consumer="'+p.id+'" data-for="'+x.id+'" aria-pressed="'+x.consumers.includes(p.id)+'">'+safe(p.name.trim()||"Unnamed")+'</button>').join("")+'</div>')+'</div><div class="preview" id="preview'+x.id+'"></div>';
+}
 function renderItems(){
   $("items").innerHTML=items.map((x,i)=>{
     if(x.collapsed&&itemCanCollapse(x)){
@@ -392,8 +401,7 @@ function renderItems(){
       return '<article class="item compact" data-item="'+x.id+'"><button class="item-summary" data-toggle-item="'+x.id+'" aria-expanded="false"><span class="tick'+(done?'':' pending')+'" aria-hidden="true">'+(done?'✓':'○')+'</span><span class="item-info"><strong>'+safe(x.name.trim())+'</strong><small>'+qty(x)+' × '+money(netUnitPrice(x))+' · <span class="'+(done?'':'pending-label')+'">'+safe(assignment)+'</span></small></span><span class="money">'+money(itemTotal(x))+'</span><span class="chev" aria-hidden="true">⌄</span></button></article>';
     }
     x.collapsed=false;
-    const isUnits=x.mode==="units",a=people.map(p=>'<div class="unit-row"><strong>'+safe(p.name.trim()||"Unnamed")+'</strong><button class="iconbtn" data-unit="-1" data-person-id="'+p.id+'" data-for="'+x.id+'" aria-label="One less for '+safe(p.name)+'">−</button><span class="unit-count" data-count="'+p.id+'">'+(x.units[p.id]||0)+'</span><button class="iconbtn" data-unit="1" data-person-id="'+p.id+'" data-for="'+x.id+'" aria-label="One more for '+safe(p.name)+'">+</button></div>').join("");
-    return '<article class="item" data-item="'+x.id+'"><div class="row item-title"><span>Item '+(i+1)+'</span><div class="item-actions"><button class="iconbtn collapse" data-toggle-item="'+x.id+'" aria-label="Collapse item '+(i+1)+'" aria-expanded="true" '+(itemCanCollapse(x)?'':'disabled')+'>⌃</button><button class="iconbtn dup" data-duplicate="'+x.id+'" aria-label="Duplicate item '+(i+1)+'">Copy item</button><button type="button" class="iconbtn" data-remove-item="'+x.id+'" aria-label="Remove item '+(i+1)+'">×</button></div></div><label class="field"><span>Item name</span><input data-item-name="'+x.id+'" placeholder="e.g. Beer" maxlength="100" value="'+safe(x.name)+'"></label><div class="price-qty"><label class="field"><span>Quantity</span><input data-quantity="'+x.id+'" inputmode="numeric" type="number" min="1" max="999" step="1" value="'+safe(x.quantity)+'"></label><label class="field"><span>Price each ($)</span><input data-item-price="'+x.id+'" inputmode="decimal" placeholder="0.00" value="'+safe(x.price)+'"></label></div>'+discountControls(x)+'<div class="unit-total" id="lineTotal'+x.id+'"></div><div class="field"><span>How should we split it?</span><div class="choice" role="group" aria-label="How should we split it?"><button class="btn" data-mode="shared" data-for="'+x.id+'" aria-pressed="'+!isUnits+'">Split equally</button><button class="btn" data-mode="units" data-for="'+x.id+'" aria-pressed="'+isUnits+'">By quantity</button></div></div><div class="field">'+(isUnits?'<span>How many did each person have?</span>'+a:'<span>Who had it?</span><button class="chip everyone" data-everyone="'+x.id+'" aria-pressed="'+(people.length>0&&x.consumers.length===people.length)+'">Everyone</button><div class="chips">'+people.map(p=>'<button class="chip" data-consumer="'+p.id+'" data-for="'+x.id+'" aria-pressed="'+x.consumers.includes(p.id)+'">'+safe(p.name.trim()||"Unnamed")+'</button>').join("")+'</div>')+'</div><div class="preview" id="preview'+x.id+'"></div></article>';
+    return '<article class="item" data-item="'+x.id+'"><div class="row item-title"><span>Item '+(i+1)+'</span><div class="item-actions"><button class="iconbtn collapse" data-toggle-item="'+x.id+'" aria-label="Collapse item '+(i+1)+'" aria-expanded="true" '+(itemCanCollapse(x)?'':'disabled')+'>⌃</button><button class="iconbtn dup" data-duplicate="'+x.id+'" aria-label="Duplicate item '+(i+1)+'">Copy item</button><button type="button" class="iconbtn" data-remove-item="'+x.id+'" aria-label="Remove item '+(i+1)+'">×</button></div></div>'+itemEditorBody(x)+'</article>';
   }).join("");
   items.forEach(updateItem);
   syncItemToolbar();
@@ -405,7 +413,7 @@ function updateItem(x){
   totalEl.classList.toggle("discount-error",x.hasDiscount&&c===null&&parseCents(x.price)!==null);
   totalEl.textContent=c===null||q===null?(x.hasDiscount&&c===null&&parseCents(x.price)!==null?"Enter a valid discount up to the unit price.":""):"Item total: "+money(total);
   if(x.hasDiscount&&c!==null&&q!==null){const note=document.createElement("small");note.textContent="Discount: "+money(unitDiscount(x)*BigInt(q));totalEl.append(note);}
-  wrapper.querySelector("[data-toggle-item]").disabled=!itemCanCollapse(x);
+  const toggle=wrapper.querySelector("[data-toggle-item]");if(toggle)toggle.disabled=!itemCanCollapse(x);
   if(x.mode==="units"){
     const used=allocated(x),remaining=(q??0)-used;
     card.dataset.error=String(q===null||remaining<0);
@@ -483,8 +491,15 @@ function renderResults(rebuild=true){
   }catch(e){$("err4").textContent=e.message;}
 }
 
+function changeAllocation(x,d){
+  if(d.mode)x.mode=d.mode;
+  if(d.unit){const pid=d.personId,n=Number(d.unit),v=x.units[pid]||0;if(n<0&&v>0||n>0&&qty(x)!==null&&allocated(x)<qty(x))x.units[pid]=v+n;}
+  if(d.everyone)x.consumers=x.consumers.length===people.length?[]:people.map(p=>p.id);
+  if(d.consumer){const n=Number(d.consumer);x.consumers=x.consumers.includes(n)?x.consumers.filter(a=>a!==n):[...x.consumers,n];}
+}
 // 6. EVENTS: respond to user actions. No external libraries or internet requests.
 document.addEventListener("input",e=>{
+  if(e.composedPath().includes($("importDialog")))return;
   const t=e.target;
   if(t.dataset.person){people.find(p=>p.id===Number(t.dataset.person)).name=t.value;}
   if(t.dataset.itemName){const x=items.find(x=>x.id===Number(t.dataset.itemName));x.name=t.value;updateItem(x);}
@@ -495,6 +510,7 @@ document.addEventListener("input",e=>{
   updateUI();
 });
 document.addEventListener("change",e=>{
+  if(e.composedPath().includes($("importDialog")))return;
   if(e.target.id==="billDiscountMode")$("billDiscount").value="";
   if(e.target.dataset.discountMode){const x=items.find(x=>x.id===Number(e.target.dataset.discountMode));x.discountMode=e.target.value;x.discount="";const wrapper=e.target.closest(".item");wrapper.querySelector("[data-discount-value]").value="";wrapper.querySelector("[data-discount-label]").textContent=x.discountMode==="percent"?"Discount (%)":"Discount each ($)";updateItem(x);}
   if(e.target.id==="payer"){payerId=Number(e.target.value)||null;renderResults(false);}
@@ -502,6 +518,7 @@ document.addEventListener("change",e=>{
   updateUI();
 });
 document.addEventListener("click",e=>{
+  if(e.composedPath().includes($("importDialog")))return;
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
   if(d.open)go(Number(d.open));
   if(d.next)go(Number(d.next));
@@ -522,11 +539,11 @@ document.addEventListener("click",e=>{
   if(d.addDiscount){const x=items.find(x=>x.id===Number(d.addDiscount));x.hasDiscount=true;x.discount="";x.discountMode="amount";renderItems();document.querySelector('[data-discount-value="'+x.id+'"]').focus();}
   if(d.removeDiscount){const x=items.find(x=>x.id===Number(d.removeDiscount));x.hasDiscount=false;x.discount="";x.discountMode="amount";renderItems();}
   if(d.duplicate){if(items.length>=200){$("err2").textContent="Maximum 200 items.";return;}const i=items.findIndex(x=>x.id===Number(d.duplicate)),x=items[i];items.splice(i+1,0,{...x,id:id(),consumers:[...x.consumers],units:{...x.units},collapsed:false});renderItems();}
-  if(d.mode){const x=items.find(x=>x.id===Number(d.for));x.mode=d.mode;renderItems();}
-  if(d.unit){const x=items.find(x=>x.id===Number(d.for)),pid=d.personId,n=Number(d.unit),v=x.units[pid]||0;if(n<0&&v>0||n>0&&qty(x)!==null&&allocated(x)<qty(x)){x.units[pid]=v+n;updateItem(x);}}
+  if(d.mode){const x=items.find(x=>x.id===Number(d.for));changeAllocation(x,d);renderItems();}
+  if(d.unit){const x=items.find(x=>x.id===Number(d.for));changeAllocation(x,d);updateItem(x);}
   if(d.removeItem){items=items.filter(x=>x.id!==Number(d.removeItem));renderItems();}
-  if(d.everyone){const x=items.find(x=>x.id===Number(d.everyone));x.consumers=x.consumers.length===people.length?[]:people.map(p=>p.id);updateItem(x);}
-  if(d.consumer){const x=items.find(x=>x.id===Number(d.for)),n=Number(d.consumer);x.consumers=x.consumers.includes(n)?x.consumers.filter(a=>a!==n):[...x.consumers,n];updateItem(x);}
+  if(d.everyone){const x=items.find(x=>x.id===Number(d.everyone));changeAllocation(x,d);updateItem(x);}
+  if(d.consumer){const x=items.find(x=>x.id===Number(d.for));changeAllocation(x,d);updateItem(x);}
   updateUI();
 });
 $("addPerson").addEventListener("click",()=>{if(people.length>=50){$("err1").textContent="Maximum 50 participants.";return;}const p=newPerson();people.push(p);renderPeople();document.querySelector('[data-person="'+p.id+'"]').focus();updateUI();});
@@ -572,26 +589,74 @@ function checkReceiptImport(d,existing){
   if([subDiff,totalDiff,printedDiff].some(x=>absCent(x)>1n))errors.push("Difference exceeds $0.01. Correct the values against the original receipt.");
   return {errors,sub,discount,net,printed,tax,tip,total,calculated,subDiff,totalDiff,printedDiff,needsApproval:!!(subDiff||totalDiff||printedDiff||d.warnings.length)};
 }
+// The import has an isolated draft, negative temporary IDs and its own UI state.
+let importSerial=0,importFilter="all";
+function makeImportItem(x={}){
+  return {name:"",quantity:"1",price:"",discount:"",discountMode:"amount",hasDiscount:false,...x,id:--importSerial,mode:"shared",consumers:[],units:{},collapsed:true};
+}
+function importItemValid(x){return itemCanCollapse(x)&&x.name.length<=200;}
+function importAssigned(x){return importItemValid(x)&&itemComplete(x);}
+function importVisible(x){return importFilter==="all"||!importAssigned(x)||!x.collapsed;}
+function importAssignmentLabel(x){
+  if(!importItemValid(x))return "Check item values";
+  if(importAssigned(x))return itemAssignment(x);
+  if(x.mode==="units"&&allocated(x)>0)return allocated(x)+" of "+qty(x)+" assigned";
+  return "Not assigned";
+}
+function committedImportItem(x){
+  return {...newItem(),name:x.name.trim(),price:x.price,quantity:x.quantity,discount:x.discount,discountMode:x.discountMode??"amount",hasDiscount:x.hasDiscount,mode:x.mode,consumers:[...x.consumers],units:{...x.units},collapsed:true};
+}
+function importHeader(x,i){
+  const editIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15z"/></svg>';
+  return '<div class="import-compact-head"><div class="import-compact-info"><strong data-import-title>'+safe((qty(x)===null?"?":qty(x))+" × "+(x.name.trim()||"Unnamed item"))+'</strong><small data-import-assignment></small></div><span class="money" data-import-amount></span><button class="import-edit-btn" type="button" data-import-toggle="'+x.id+'" aria-expanded="'+!x.collapsed+'" aria-controls="importEditor'+x.id+'" aria-label="'+(x.collapsed?"Edit":"Done editing")+' item '+(i+1)+'">'+(x.collapsed?editIcon+" Edit":"⌃ Done")+'</button></div>';
+}
 function paintImportRows(){
-  $("importRows").innerHTML=importDraft.items.map((x,i)=>{
-    const field=(k,label)=>'<label class="field"><span>'+label+'</span><input data-import-index="'+i+'" data-import-field="'+k+'" inputmode="'+(k==="quantity"?"numeric":"decimal")+'" value="'+safe(x[k])+'"></label>';
-    return '<div class="import-entry"><div class="import-row-head"><strong>Item '+(i+1)+'</strong><button type="button" class="iconbtn" data-import-remove="'+i+'" aria-label="Remove imported item '+(i+1)+'">×</button></div><label class="field"><span>Item name</span><input data-import-index="'+i+'" data-import-field="name" maxlength="200" value="'+safe(x.name)+'"></label><div class="two">'+field("quantity","Qty")+field("price","Price each ($)")+'</div><div class="two"><label class="field"><span>Discount type</span><select data-import-index="'+i+'" data-import-field="discountMode"><option value="amount" '+(x.discountMode!=="percent"?"selected":"")+'>Amount ($)</option><option value="percent" '+(x.discountMode==="percent"?"selected":"")+'>Percentage (%)</option></select></label>'+field("discount",x.discountMode==="percent"?"Discount (%)":"Discount each ($)")+'</div><small data-import-line="'+i+'" class="import-mini"></small></div>';
-  }).join("");
+  const list=importDraft.items;
+  $("importRows").innerHTML=list.map((x,i)=>'<article class="item import-entry" data-import-item="'+x.id+'" '+(!importVisible(x)?"hidden":"")+'>'+importHeader(x,i)+(x.collapsed?'<div id="importEditor'+x.id+'" hidden></div>':'<div class="import-editor" id="importEditor'+x.id+'">'+itemEditorBody(x)+'<button class="btn outline import-remove" type="button" data-import-remove="'+x.id+'">Remove item</button></div>')+'</article>').join("");
+  refreshImportCards();
+}
+function refreshImportCards(){
+  const list=importDraft.items,assigned=list.filter(importAssigned).length;
+  $("importAssignmentCount").textContent=assigned+" of "+list.length+" assigned";
+  $("importProgressBar").style.width=(list.length?assigned/list.length*100:0)+"%";
+  $("importFilterAll").textContent="All ("+list.length+")";
+  $("importFilterPending").textContent="Unassigned ("+(list.length-assigned)+")";
+  $("importFilterAll").setAttribute("aria-pressed",String(importFilter==="all"));
+  $("importFilterPending").setAttribute("aria-pressed",String(importFilter==="pending"));
+  const visible=list.filter(importVisible);
+  $("importToggleAll").disabled=!visible.length;
+  $("importToggleAll").textContent=visible.some(x=>!x.collapsed)?"Collapse all":"Expand all";
+  $("importEmpty").hidden=visible.length>0;
+  $("importEmpty").textContent=importFilter==="pending"&&list.length?"All imported items are assigned.":"No imported items.";
+  list.forEach(x=>{
+    const card=$("importRows").querySelector('[data-import-item="'+x.id+'"]');if(!card)return;
+    const ok=importItemValid(x),done=importAssigned(x);
+    card.hidden=!importVisible(x);card.dataset.invalid=String(!ok);
+    card.querySelector("[data-import-title]").textContent=(qty(x)===null?"?":qty(x))+" × "+(x.name.trim()||"Unnamed item");
+    const assignment=card.querySelector("[data-import-assignment]");assignment.textContent=importAssignmentLabel(x);assignment.dataset.state=!ok?"invalid":done?"assigned":"pending";
+    card.querySelector("[data-import-amount]").textContent=qty(x)===null||netUnitPrice(x)===null?"—":money(itemTotal(x));
+    updateItem(x);
+  });
 }
 function refreshImport(clearApproval=true){
   if(!importDraft)return;
   if(clearApproval)$("importApprove").checked=false;
   importDraft.mode=document.querySelector('input[name="importMode"]:checked')?.value||"";
   for(const k of ["merchant","subtotal","tax","tip","total","billDiscount","billDiscountMode"])importDraft[k]=$("import"+k[0].toUpperCase()+k.slice(1)).value;
-  importDraft.items.forEach((x,i)=>{const el=document.querySelector('[data-import-line="'+i+'"]');if(el)el.textContent=qty(x)===null||netUnitPrice(x)===null?"Check values":"Line total: "+money(itemTotal(x));});
+  refreshImportCards();
   const r=checkReceiptImport(importDraft,existingImportItems());
   $("importBillDiscountLabel").textContent=importDraft.billDiscountMode==="percent"?"Bill discount (%)":"Bill discount ($)";
-  const lines=["Calculated items: "+money(r.sub),"Bill discount: "+(r.discount===null?"—":r.discount?"−"+money(r.discount):money(0n)),"Net subtotal: "+(r.net===null?"—":money(r.net)),"Receipt subtotal: "+(r.printed===null?"—":money(r.printed))];
-  if(r.calculated!==undefined)lines.push("Calculated total: "+money(r.calculated),"Receipt total: "+money(r.total),"Subtotal difference: "+money(absCent(r.subDiff)),"Total difference: "+money(absCent(r.totalDiff)),"Printed subtotal + tax + tip difference: "+money(absCent(r.printedDiff)));
+  const val=n=>n===null||n===undefined?"—":money(n);
+  const row=(label,value,cls="")=>'<div class="line '+cls+'"><span>'+label+'</span><strong>'+value+'</strong></div>';
+  const calculated=r.net===null||r.tax===null||r.tip===null?null:r.net+r.tax+r.tip;
+  $("importFinancialSummary").innerHTML=row("Items subtotal",val(r.sub))+(r.discount!==0n?row("Bill discount",r.discount===null?"—":"−"+money(r.discount))+row("Net subtotal",val(r.net)):"")+row("Receipt subtotal",val(r.printed))+row("Tax",val(r.tax))+row("Tip",val(r.tip))+row("Calculated total",val(calculated),"totalLine")+row("Receipt total",val(r.total));
+  const lines=[];
   if(r.errors.length)lines.push(...r.errors);
-  else if(r.needsApproval)lines.push(r.totalDiff?"Authorized adjustment: "+signedMoney(r.totalDiff)+" (no item prices changed).":"Review the flagged differences or warnings before proceeding.");
-  else lines.push("✓ Receipt reconciles.");
-  $("importStatus").textContent=lines.join("\n");$("importStatus").style.whiteSpace="pre-line";$("importStatus").dataset.error=String(r.errors.length>0);
+  if(r.calculated!==undefined&&(r.errors.length||r.needsApproval))lines.push("Subtotal difference: "+money(absCent(r.subDiff)),"Total difference: "+money(absCent(r.totalDiff)),"Printed subtotal + tax + tip difference: "+money(absCent(r.printedDiff)));
+  if(!r.errors.length&&r.needsApproval)lines.push(r.totalDiff?"Authorized adjustment: "+signedMoney(r.totalDiff)+" (no item prices changed).":"Review the flagged differences or warnings before proceeding.");
+  const match=!r.errors.length&&!r.needsApproval;
+  $("importStatus").innerHTML='<strong>'+(match?"✓ Matches receipt":r.errors.length?"Check receipt":"Review required")+'</strong><div>'+safe(match?"Difference: $0.00":lines.join("\n"))+'</div>';
+  $("importStatus").style.whiteSpace="pre-line";$("importStatus").dataset.error=String(r.errors.length>0);$("importStatus").dataset.match=String(match);
   $("importApproveWrap").hidden=!!r.errors.length||!r.needsApproval;
   $("importConfirm").disabled=!!r.errors.length||(r.needsApproval&&!$("importApprove").checked);
   $("importWarnings").hidden=!importDraft.warnings.length;$("importWarnings").textContent=importDraft.warnings.join("\n");$("importWarnings").style.whiteSpace="pre-line";
@@ -609,34 +674,60 @@ $("copyImportPrompt").addEventListener("click",async()=>{
 $("importParse").addEventListener("click",()=>{
   try{
     importDraft=parseReceiptImport($("importJson").value);
+    importSerial=0;importFilter="all";
+    importDraft.items=importDraft.items.map(x=>makeImportItem({...x,hasDiscount:parseCents(x.discount)!==0n}));
     const existing=existingImportItems();$("importChoices").hidden=!existing.length;
     document.querySelectorAll('input[name="importMode"]').forEach(el=>el.checked=!existing.length&&el.value==="replace");
     for(const k of ["merchant","subtotal","tax","tip","total","billDiscount","billDiscountMode"])$("import"+k[0].toUpperCase()+k.slice(1)).value=importDraft[k];
-    $("importPaste").hidden=true;$("importPreview").hidden=false;paintImportRows();refreshImport();
+    $("importPaste").hidden=true;$("importPreview").hidden=false;paintImportRows();const r=refreshImport();
+    $("importAmounts").open=[r.printed,r.tax,r.tip,r.total,r.discount].some(v=>v===null);$("importDialog").scrollTop=0;
   }catch(e){$("importPasteError").textContent=e.message;}
 });
 $("importBack").addEventListener("click",()=>{$("importPaste").hidden=false;$("importPreview").hidden=true;});
 $("importPreview").addEventListener("input",e=>{
   if(!importDraft)return;
-  const t=e.target;
-  if(t.id==="importBillDiscountMode")$("importBillDiscount").value="";
-  if(t.dataset.importField!==undefined){
-    const x=importDraft.items[Number(t.dataset.importIndex)];x[t.dataset.importField]=t.value;
-    if(t.dataset.importField==="discountMode"){x.discount="";const input=t.closest(".import-entry").querySelector('[data-import-field="discount"]');input.value="";input.closest("label").querySelector("span").textContent=x.discountMode==="percent"?"Discount (%)":"Discount each ($)";}
-  }
+  const t=e.target,d=t.dataset;
+  const key=d.itemName!==undefined?"name":d.itemPrice!==undefined?"price":d.quantity!==undefined?"quantity":d.discountValue!==undefined?"discount":null;
+  if(key){const x=importDraft.items.find(x=>x.id===Number(d.itemName??d.itemPrice??d.quantity??d.discountValue));if(x)x[key]=t.value;}
+  if(t.tagName==="SELECT"||t.name==="importMode")return;
   refreshImport(t.id!=="importApprove");
 });
-$("importPreview").addEventListener("change",e=>{if(e.target.name==="importMode")refreshImport();});
-$("importRows").addEventListener("click",e=>{
-  const t=e.target.closest("[data-import-remove]");if(!t)return;
-  importDraft.items.splice(Number(t.dataset.importRemove),1);paintImportRows();refreshImport();
+$("importPreview").addEventListener("change",e=>{
+  if(!importDraft)return;const t=e.target;
+  if(t.id==="importBillDiscountMode")$("importBillDiscount").value="";
+  if(t.dataset.discountMode){
+    const x=importDraft.items.find(x=>x.id===Number(t.dataset.discountMode));if(!x)return;
+    x.discountMode=t.value;x.discount="";
+    const wrapper=t.closest(".import-entry");wrapper.querySelector("[data-discount-value]").value="";wrapper.querySelector("[data-discount-label]").textContent=x.discountMode==="percent"?"Discount (%)":"Discount each ($)";
+  }
+  if(t.tagName==="SELECT"||t.name==="importMode")refreshImport();
 });
-$("importAdd").addEventListener("click",()=>{if(importDraft.items.length>=200)return;importDraft.items.push({name:"",quantity:"1",price:"",discount:"0",discountMode:"amount",hasDiscount:true});paintImportRows();refreshImport();});
+$("importRows").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||!importDraft)return;const d=t.dataset;
+  const card=t.closest("[data-import-item]");if(!card)return;
+  const x=importDraft.items.find(x=>x.id===Number(card.dataset.importItem));if(!x)return;
+  let repaint=false,focus=false;
+  if(d.importToggle){x.collapsed=!x.collapsed;repaint=true;}
+  if(d.importRemove){importDraft.items=importDraft.items.filter(y=>y!==x);repaint=true;}
+  if(d.addDiscount){x.hasDiscount=true;x.discount="";x.discountMode="amount";repaint=true;focus=true;}
+  if(d.removeDiscount){x.hasDiscount=false;x.discount="0";x.discountMode="amount";repaint=true;}
+  if(d.mode||d.unit||d.everyone||d.consumer){changeAllocation(x,d);repaint=!!d.mode;}
+  if(repaint)paintImportRows();
+  refreshImport(!(d.importToggle||d.mode||d.unit||d.everyone||d.consumer));
+  if(focus)document.querySelector('[data-discount-value="'+x.id+'"]')?.focus();
+  else if(d.importToggle){const next=importVisible(x)?document.querySelector('[data-import-toggle="'+x.id+'"]'):$("importFilterPending");next?.focus({preventScroll:true});}
+});
+$("importToggleAll").addEventListener("click",()=>{
+  if(!importDraft)return;const visible=importDraft.items.filter(importVisible),collapse=visible.some(x=>!x.collapsed);visible.forEach(x=>x.collapsed=collapse);paintImportRows();refreshImport(false);
+});
+$("importFilterAll").addEventListener("click",()=>{if(importDraft){importFilter="all";paintImportRows();refreshImport(false);}});
+$("importFilterPending").addEventListener("click",()=>{if(importDraft){importDraft.items.forEach(x=>{if(importAssigned(x))x.collapsed=true;});importFilter="pending";paintImportRows();refreshImport(false);}});
+$("importAdd").addEventListener("click",()=>{if(!importDraft||importDraft.items.length>=200)return;const x=makeImportItem();x.collapsed=false;importDraft.items.push(x);paintImportRows();refreshImport();document.querySelector('[data-item-name="'+x.id+'"]')?.focus();});
 $("importConfirm").addEventListener("click",()=>{
   const r=refreshImport(false);if(!r||r.errors.length||r.needsApproval&&!$("importApprove").checked)return;
   const base=importDraft.mode==="append"?existingImportItems():[];
-  const added=importDraft.items.map(x=>({...newItem(),name:x.name.trim(),price:x.price,quantity:x.quantity,discount:x.discount,discountMode:x.discountMode??"amount",hasDiscount:Number(String(x.discount).replace(",","."))>0}));
-  compactImportedCards(base,added);items=[...base,...added];$("billTitle").value=importDraft.merchant.trim();
+  const added=importDraft.items.map(committedImportItem);
+  compactImportedCards(base,added);if(added.length){added.forEach(x=>x.collapsed=true);const pending=added.find(x=>!itemComplete(x));if(pending)pending.collapsed=false;}items=[...base,...added];$("billTitle").value=importDraft.merchant.trim();
   $("billDiscount").value=importDraft.billDiscount;$("billDiscountMode").value=importDraft.billDiscountMode;$("taxMode").value=$("tipMode").value="amount";$("tax").value=importDraft.tax;$("tip").value=importDraft.tip;$("receipt").value=importDraft.total;
   approvedImport=r.totalDiff?{delta:Number(r.totalDiff),signature:billSignature()}:null;
   completed=false;paid={};clearShareImage();$("importDialog").close();renderItems();updateUI();
