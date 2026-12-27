@@ -16,11 +16,12 @@
 .brand-actions{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}.brand-actions .version{margin:0}.new-bill{border:1px solid #A8C1DB;color:var(--blue);background:white;border-radius:9px;padding:9px 10px;min-height:44px;font-size:12px;font-weight:650;white-space:nowrap}.step-status{align-items:baseline}#draftStatus{color:var(--muted);font-size:11px;text-align:right}.item.compact{padding:0;overflow:hidden;gap:0}.item-summary{background:white;border:0;color:var(--ink);width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:13px;min-height:68px}.item-summary .item-info{flex:1;min-width:0;overflow-wrap:anywhere}.item-summary strong{display:block;font-size:15px}.item-summary small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.item-summary .money{font-size:15px;font-weight:700}.item-summary .tick{color:var(--accent);font-weight:700}.item-summary .chev{margin:0}.discount-link{border:0;background:none;text-align:left;color:var(--blue);font-size:13px;font-weight:600;padding:7px 0;min-height:32px}.discount-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.discount-row input{text-align:right}.discount-row .iconbtn{height:44px}.discount-error{color:var(--error)!important}.item-title .collapse{font-size:17px}.unit-total small{display:block;color:var(--muted);font-weight:400}@media(max-width:350px){.brand{gap:7px}.logo{width:40px;height:40px}.brand h1{font-size:29px}.new-bill{font-size:11px;padding:9px 7px}}
 .review-heading{flex-wrap:wrap;gap:8px}.review-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.review-actions button{white-space:nowrap}.review-card{display:block;padding:0;overflow:hidden}.review-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:14px 12px;min-height:58px}.review-card summary::-webkit-details-marker{display:none}.review-card summary:focus-visible{outline:3px solid #8CB8E5;outline-offset:-3px}.review-card summary .review-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px}.review-card summary .money{color:var(--blue);font-weight:700}.review-card summary .chev{margin:0;transition:transform .15s}.review-card[open] summary .chev{transform:rotate(180deg)}.review-body{display:grid;gap:8px;padding:0 12px 13px}.review-breakdown{border-top:1px solid var(--line);padding-top:9px;display:grid;gap:6px}.review-breakdown .line{font-size:13px}.review-breakdown .review-total{font-size:15px}.result-person .person-info .share-breakdown{display:block;font-size:12px;line-height:1.4;margin-top:4px}.review-toggle-all{min-height:44px;border:0;background:white;color:var(--blue);padding:7px 3px;font-size:13px;font-weight:650}
 #receiptImport{margin:0 0 12px}.import-dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:90dvh;overflow:auto;color:var(--ink);background:#fff;box-shadow:0 20px 64px #10223840}.import-dialog::backdrop{background:#10223880}.import-inner{padding:18px;display:grid;gap:12px}.import-inner h2,.import-inner h3,.import-inner p{margin:0}.import-inner textarea{min-height:110px;resize:vertical;width:100%;font:13px/1.5 ui-monospace,monospace}.import-inner .btn{width:100%;margin:0}.import-entry{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px}.import-entry input{min-width:0;width:100%}.import-entry .field{min-width:0}.import-three{display:grid;grid-template-columns:.6fr 1fr 1fr;gap:7px}.import-three .field span{font-size:12px}.import-choices{display:grid;gap:8px}.import-choices label,.import-approval{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px}.import-choices input,.import-approval input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--blue);margin:3px 0 0}.import-warning{padding:10px;border-radius:10px;background:#fff4e5;color:#805012;overflow-wrap:anywhere}.import-status{padding:12px;border-radius:10px;background:var(--soft);overflow-wrap:anywhere}.import-status[data-error="true"]{background:#fff0ef;color:var(--error)}.import-status[data-error="false"]{color:var(--blue)}.import-preview-list{display:grid;gap:8px}.import-dialog a{color:var(--blue);text-align:center;text-decoration:underline}.import-mini{font-size:12px;color:var(--muted)}.import-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.import-row-head .iconbtn{margin:0}.import-dialog [hidden]{display:none!important}
+#itemToolbar{margin:0 0 10px;gap:8px;flex-wrap:wrap}#itemAssignmentCount{font-size:13px;color:var(--muted)}#itemToggleAll{border:0;background:none;color:var(--blue);font-weight:650;font-size:13px;min-height:44px;padding:8px 0;text-align:right}.item-summary .tick.pending{color:var(--muted);font-weight:500}.item-summary .pending-label{color:var(--muted);font-weight:600}.item-summary:focus-visible,#itemToggleAll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Split the bill.</p></div><div class="brand-actions"><button type="button" id="reset" class="new-bill">Start a new bill</button><span class="version">V1.2.0</span></div></header>
+<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Split the bill.</p></div><div class="brand-actions"><button type="button" id="reset" class="new-bill">Start a new bill</button><span class="version">V1.2.1</span></div></header>
 <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="line step-status"><div id="stepLabel" aria-live="polite"></div><span id="draftStatus" role="status"></span></div>
 <section class="section" id="section1"><button class="head" data-open="1" aria-controls="panel1"><span class="stepnum">1</span><span><strong>People</strong><small id="sub1">Who's at the table?</small></span><span class="chev">⌄</span></button><div class="panel" id="panel1">
@@ -33,7 +34,7 @@
   <p class="hint">Who are we splitting the bill with?</p><div id="people" class="stack"></div><button type="button" class="btn outline" id="addPerson">+ Add person</button><div id="err1" class="notice" role="alert"></div><button class="btn primary" data-next="2">Continue</button>
 </div></section>
 <section class="section" id="section2"><button class="head" data-open="2" aria-controls="panel2"><span class="stepnum">2</span><span><strong>Food &amp; drinks</strong><small id="sub2">What did everyone order?</small></span><span class="chev">⌄</span></button><div class="panel" id="panel2" hidden>
-<p class="hint">Add the food and drinks, then choose who had what. Enter prices before tax.</p><button class="btn outline" type="button" id="receiptImport">Import receipt</button><div id="items" class="stack"></div><button type="button" class="btn primary" id="addItem">+ Add item</button><div class="summary line"><span>Items subtotal</span><strong id="itemSubtotal">$0.00</strong></div><div id="err2" class="notice" role="alert"></div><button class="btn outline" data-next="3">Continue</button>
+<p class="hint">Add the food and drinks, then choose who had what. Enter prices before tax.</p><button class="btn outline" type="button" id="receiptImport">Import receipt</button><div id="itemToolbar" class="line" hidden><span id="itemAssignmentCount" aria-live="polite"></span><button id="itemToggleAll" type="button" aria-controls="items">Collapse all</button></div><div id="items" class="stack"></div><button type="button" class="btn primary" id="addItem">+ Add item</button><div class="summary line"><span>Items subtotal</span><strong id="itemSubtotal">$0.00</strong></div><div id="err2" class="notice" role="alert"></div><button class="btn outline" data-next="3">Continue</button>
 </div></section>
 <section class="section" id="section3"><button class="head" data-open="3" aria-controls="panel3"><span class="stepnum">3</span><span><strong>Tax &amp; tip</strong><small id="sub3">Match your receipt</small></span><span class="chev">⌄</span></button><div class="panel" id="panel3" hidden>
 <p class="hint">Add the tax and tip from your receipt, as amounts or percentages.</p>
@@ -263,6 +264,8 @@ function go(target){
   openStep(target);
 }
 function openStep(target){
+  // A completed list stays compact when the user returns to edit it.
+  if(current===2&&target>2&&!validateItems()){items.forEach(x=>x.collapsed=true);}
   current=target;
   if(target!==4&&completed){completed=false;latestSummary="";pendingSummary="";clearShareImage();}
   if(target===2) renderItems();
@@ -300,13 +303,40 @@ function updateUI(){
   $("taxLabel").textContent=$("taxMode").value==="amount"?"Tax ($)":"Tax (%)";
   $("tipLabel").textContent=$("tipMode").value==="amount"?"Tip ($)":"Tip (%)";
   $("receiptCheck").textContent=b.receipt===null||b.total===null?"":b.receipt===b.total?"✓ Receipt matches":"Difference: "+money(b.receipt>b.total?b.receipt-b.total:b.total-b.receipt);
+  syncItemToolbar();
   saveDraft();
 }
 // 5. UI: build the editable participants and item cards. Text supplied by users is escaped.
 function renderPeople(){
   $("people").innerHTML=people.map((p,i)=>'<div class="row person-row"><input aria-label="Participant '+(i+1)+'" data-person="'+p.id+'" placeholder="Name '+(i+1)+'" maxlength="60" autocomplete="off" value="'+safe(p.name)+'"><button type="button" class="iconbtn" data-remove-person="'+p.id+'" aria-label="Remove participant '+(i+1)+'" '+(people.length<=2?'disabled':'')+'>×</button></div>').join("");
 }
-function itemComplete(x){return !!x.name.trim()&&netUnitPrice(x)!==null&&qty(x)!==null&&validAllocation(x,new Set(people.map(p=>p.id)));}
+function itemCanCollapse(x){return !!x.name.trim()&&netUnitPrice(x)!==null&&qty(x)!==null;}
+function itemComplete(x){return itemCanCollapse(x)&&validAllocation(x,new Set(people.map(p=>p.id)));}
+function syncItemToolbar(){
+  const ready=items.filter(itemCanCollapse),assigned=items.filter(itemComplete).length;
+  $("itemToolbar").hidden=items.length<2;
+  $("itemAssignmentCount").textContent=assigned+" of "+items.length+" assigned";
+  $("itemToggleAll").textContent=ready.some(x=>!x.collapsed)?"Collapse all":"Expand all";
+  $("itemToggleAll").disabled=!ready.length;
+}
+// Visual state only: pending and complete items can be compact, but validation still requires allocation.
+function toggleItemCard(x){
+  if(!x||!itemCanCollapse(x))return false;
+  if(x.collapsed){
+    items.forEach(y=>{if(y!==x&&itemCanCollapse(y))y.collapsed=true;});
+    x.collapsed=false;
+  }else x.collapsed=true;
+  return true;
+}
+function toggleAllItemCards(){
+  const ready=items.filter(itemCanCollapse);
+  const collapse=ready.some(x=>!x.collapsed);
+  ready.forEach(x=>x.collapsed=collapse);
+}
+function compactImportedCards(base,added){
+  base.forEach(x=>{if(itemCanCollapse(x))x.collapsed=true;});
+  added.forEach((x,i)=>x.collapsed=i!==0);
+}
 function itemAssignment(x){
   if(x.mode==="units")return people.filter(p=>x.units[p.id]>0).map(p=>p.name.trim()+" × "+x.units[p.id]).join(", ");
   return x.consumers.length===people.length?"Everyone":people.filter(p=>x.consumers.includes(p.id)).map(p=>p.name.trim()).join(", ");
@@ -316,14 +346,16 @@ function discountControls(x){
 }
 function renderItems(){
   $("items").innerHTML=items.map((x,i)=>{
-    if(x.collapsed&&itemComplete(x)){
-      return '<article class="item compact" data-item="'+x.id+'"><button class="item-summary" data-toggle-item="'+x.id+'" aria-expanded="false"><span class="tick">✓</span><span class="item-info"><strong>'+safe(x.name.trim())+'</strong><small>'+qty(x)+' × '+money(netUnitPrice(x))+' · '+safe(itemAssignment(x))+'</small></span><span class="money">'+money(itemTotal(x))+'</span><span class="chev">⌄</span></button></article>';
+    if(x.collapsed&&itemCanCollapse(x)){
+      const done=itemComplete(x),assignment=done?itemAssignment(x):x.mode==="units"&&allocated(x)>0?allocated(x)+" of "+qty(x)+" assigned":"Not assigned";
+      return '<article class="item compact" data-item="'+x.id+'"><button class="item-summary" data-toggle-item="'+x.id+'" aria-expanded="false"><span class="tick'+(done?'':' pending')+'" aria-hidden="true">'+(done?'✓':'○')+'</span><span class="item-info"><strong>'+safe(x.name.trim())+'</strong><small>'+qty(x)+' × '+money(netUnitPrice(x))+' · <span class="'+(done?'':'pending-label')+'">'+safe(assignment)+'</span></small></span><span class="money">'+money(itemTotal(x))+'</span><span class="chev" aria-hidden="true">⌄</span></button></article>';
     }
     x.collapsed=false;
     const isUnits=x.mode==="units",a=people.map(p=>'<div class="unit-row"><strong>'+safe(p.name.trim()||"Unnamed")+'</strong><button class="iconbtn" data-unit="-1" data-person-id="'+p.id+'" data-for="'+x.id+'" aria-label="One less for '+safe(p.name)+'">−</button><span class="unit-count" data-count="'+p.id+'">'+(x.units[p.id]||0)+'</span><button class="iconbtn" data-unit="1" data-person-id="'+p.id+'" data-for="'+x.id+'" aria-label="One more for '+safe(p.name)+'">+</button></div>').join("");
-    return '<article class="item" data-item="'+x.id+'"><div class="row item-title"><span>Item '+(i+1)+'</span><div class="item-actions"><button class="iconbtn collapse" data-toggle-item="'+x.id+'" aria-label="Collapse item '+(i+1)+'" aria-expanded="true" '+(itemComplete(x)?'':'disabled')+'>⌃</button><button class="iconbtn dup" data-duplicate="'+x.id+'" aria-label="Duplicate item '+(i+1)+'">Copy item</button><button type="button" class="iconbtn" data-remove-item="'+x.id+'" aria-label="Remove item '+(i+1)+'">×</button></div></div><label class="field"><span>Item name</span><input data-item-name="'+x.id+'" placeholder="e.g. Beer" maxlength="100" value="'+safe(x.name)+'"></label><div class="price-qty"><label class="field"><span>Quantity</span><input data-quantity="'+x.id+'" inputmode="numeric" type="number" min="1" max="999" step="1" value="'+safe(x.quantity)+'"></label><label class="field"><span>Price each ($)</span><input data-item-price="'+x.id+'" inputmode="decimal" placeholder="0.00" value="'+safe(x.price)+'"></label></div>'+discountControls(x)+'<div class="unit-total" id="lineTotal'+x.id+'"></div><div class="field"><span>How should we split it?</span><div class="choice" role="group" aria-label="How should we split it?"><button class="btn" data-mode="shared" data-for="'+x.id+'" aria-pressed="'+!isUnits+'">Split equally</button><button class="btn" data-mode="units" data-for="'+x.id+'" aria-pressed="'+isUnits+'">By quantity</button></div></div><div class="field">'+(isUnits?'<span>How many did each person have?</span>'+a:'<span>Who had it?</span><button class="chip everyone" data-everyone="'+x.id+'" aria-pressed="'+(people.length>0&&x.consumers.length===people.length)+'">Everyone</button><div class="chips">'+people.map(p=>'<button class="chip" data-consumer="'+p.id+'" data-for="'+x.id+'" aria-pressed="'+x.consumers.includes(p.id)+'">'+safe(p.name.trim()||"Unnamed")+'</button>').join("")+'</div>')+'</div><div class="preview" id="preview'+x.id+'"></div></article>';
+    return '<article class="item" data-item="'+x.id+'"><div class="row item-title"><span>Item '+(i+1)+'</span><div class="item-actions"><button class="iconbtn collapse" data-toggle-item="'+x.id+'" aria-label="Collapse item '+(i+1)+'" aria-expanded="true" '+(itemCanCollapse(x)?'':'disabled')+'>⌃</button><button class="iconbtn dup" data-duplicate="'+x.id+'" aria-label="Duplicate item '+(i+1)+'">Copy item</button><button type="button" class="iconbtn" data-remove-item="'+x.id+'" aria-label="Remove item '+(i+1)+'">×</button></div></div><label class="field"><span>Item name</span><input data-item-name="'+x.id+'" placeholder="e.g. Beer" maxlength="100" value="'+safe(x.name)+'"></label><div class="price-qty"><label class="field"><span>Quantity</span><input data-quantity="'+x.id+'" inputmode="numeric" type="number" min="1" max="999" step="1" value="'+safe(x.quantity)+'"></label><label class="field"><span>Price each ($)</span><input data-item-price="'+x.id+'" inputmode="decimal" placeholder="0.00" value="'+safe(x.price)+'"></label></div>'+discountControls(x)+'<div class="unit-total" id="lineTotal'+x.id+'"></div><div class="field"><span>How should we split it?</span><div class="choice" role="group" aria-label="How should we split it?"><button class="btn" data-mode="shared" data-for="'+x.id+'" aria-pressed="'+!isUnits+'">Split equally</button><button class="btn" data-mode="units" data-for="'+x.id+'" aria-pressed="'+isUnits+'">By quantity</button></div></div><div class="field">'+(isUnits?'<span>How many did each person have?</span>'+a:'<span>Who had it?</span><button class="chip everyone" data-everyone="'+x.id+'" aria-pressed="'+(people.length>0&&x.consumers.length===people.length)+'">Everyone</button><div class="chips">'+people.map(p=>'<button class="chip" data-consumer="'+p.id+'" data-for="'+x.id+'" aria-pressed="'+x.consumers.includes(p.id)+'">'+safe(p.name.trim()||"Unnamed")+'</button>').join("")+'</div>')+'</div><div class="preview" id="preview'+x.id+'"></div></article>';
   }).join("");
   items.forEach(updateItem);
+  syncItemToolbar();
 }
 function updateItem(x){
   const card=$("preview"+x.id);if(!card)return;
@@ -332,7 +364,7 @@ function updateItem(x){
   totalEl.classList.toggle("discount-error",x.hasDiscount&&c===null&&parseCents(x.price)!==null);
   totalEl.textContent=c===null||q===null?(x.hasDiscount&&c===null&&parseCents(x.price)!==null?"Enter a valid discount up to the unit price.":""):"Item total: "+money(total);
   if(x.hasDiscount&&c!==null&&q!==null){const note=document.createElement("small");note.textContent="Discount: "+money(parseCents(x.discount)*BigInt(q));totalEl.append(note);}
-  wrapper.querySelector("[data-toggle-item]").disabled=!itemComplete(x);
+  wrapper.querySelector("[data-toggle-item]").disabled=!itemCanCollapse(x);
   if(x.mode==="units"){
     const used=allocated(x),remaining=(q??0)-used;
     card.dataset.error=String(q===null||remaining<0);
@@ -436,7 +468,14 @@ document.addEventListener("click",e=>{
     people=people.filter(p=>p.id!==n);items.forEach(x=>{x.consumers=x.consumers.filter(a=>a!==n);delete x.units[n];});delete paid[n];if(payerId===n)payerId=null;renderPeople();
   }
   if(d.paymode){payMode=d.paymode;renderResults();}
-  if(d.toggleItem){const x=items.find(x=>x.id===Number(d.toggleItem));if(x&&(x.collapsed||itemComplete(x))){x.collapsed=!x.collapsed;renderItems();}}
+  if(d.toggleItem){
+    const x=items.find(x=>x.id===Number(d.toggleItem));
+    if(toggleItemCard(x)){
+      renderItems();
+      const target=document.querySelector('[data-item="'+x.id+'"]');
+      if(target){target.querySelector("[data-toggle-item]")?.focus({preventScroll:true});target.scrollIntoView({block:x.collapsed?"nearest":"start",behavior:"instant"});}
+    }
+  }
   if(d.addDiscount){const x=items.find(x=>x.id===Number(d.addDiscount));x.hasDiscount=true;x.discount="";renderItems();document.querySelector('[data-discount-value="'+x.id+'"]').focus();}
   if(d.removeDiscount){const x=items.find(x=>x.id===Number(d.removeDiscount));x.hasDiscount=false;x.discount="";renderItems();}
   if(d.duplicate){if(items.length>=200){$("err2").textContent="Maximum 200 items.";return;}const i=items.findIndex(x=>x.id===Number(d.duplicate)),x=items[i];items.splice(i+1,0,{...x,id:id(),consumers:[...x.consumers],units:{...x.units},collapsed:false});renderItems();}
@@ -448,7 +487,8 @@ document.addEventListener("click",e=>{
   updateUI();
 });
 $("addPerson").addEventListener("click",()=>{if(people.length>=50){$("err1").textContent="Maximum 50 participants.";return;}const p=newPerson();people.push(p);renderPeople();document.querySelector('[data-person="'+p.id+'"]').focus();updateUI();});
-$("addItem").addEventListener("click",()=>{if(items.length>=200){$("err2").textContent="Maximum 200 items.";return;}items.forEach(x=>x.collapsed=itemComplete(x));const x=newItem();items.push(x);renderItems();document.querySelector('[data-item-name="'+x.id+'"]').focus();updateUI();});
+$("itemToggleAll").addEventListener("click",()=>{toggleAllItemCards();renderItems();updateUI();});
+$("addItem").addEventListener("click",()=>{if(items.length>=200){$("err2").textContent="Maximum 200 items.";return;}items.forEach(x=>x.collapsed=itemCanCollapse(x));const x=newItem();items.push(x);renderItems();document.querySelector('[data-item-name="'+x.id+'"]').focus();updateUI();});
 // 6B. RECEIPT IMPORT: parse and review locally, then commit atomically.
 const RECEIPT_PROMPT=`Read the attached receipt. Return ONLY valid JSON using this exact schema:
 {"schemaVersion":1,"merchant":"","currency":"USD","items":[{"name":"","quantity":1,"unitPrice":0,"discountPerUnit":0}],"subtotal":0,"tax":0,"tip":0,"total":0,"warnings":[]}
@@ -542,7 +582,7 @@ $("importConfirm").addEventListener("click",()=>{
   const r=refreshImport(false);if(!r||r.errors.length||r.needsApproval&&!$("importApprove").checked)return;
   const base=importDraft.mode==="append"?existingImportItems():[];
   const added=importDraft.items.map(x=>({...newItem(),name:x.name.trim(),price:x.price,quantity:x.quantity,discount:x.discount,hasDiscount:parseCents(x.discount)>0n}));
-  items=[...base,...added];$("billTitle").value=importDraft.merchant.trim();
+  compactImportedCards(base,added);items=[...base,...added];$("billTitle").value=importDraft.merchant.trim();
   $("taxMode").value=$("tipMode").value="amount";$("tax").value=importDraft.tax;$("tip").value=importDraft.tip;$("receipt").value=importDraft.total;
   approvedImport=r.totalDiff?{delta:Number(r.totalDiff),signature:billSignature()}:null;
   completed=false;paid={};clearShareImage();$("importDialog").close();renderItems();updateUI();
