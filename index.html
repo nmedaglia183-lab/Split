@@ -19,7 +19,7 @@
 </head>
 <body>
 <main>
-<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Split the bill.</p></div><div class="brand-actions"><button type="button" id="reset" class="new-bill">Start a new bill</button><span class="version">V1.1.3</span></div></header>
+<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Split the bill.</p></div><div class="brand-actions"><button type="button" id="reset" class="new-bill">Start a new bill</button><span class="version">V1.1.4</span></div></header>
 <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="line step-status"><div id="stepLabel" aria-live="polite"></div><span id="draftStatus" role="status"></span></div>
 <section class="section" id="section1"><button class="head" data-open="1" aria-controls="panel1"><span class="stepnum">1</span><span><strong>People</strong><small id="sub1">Who's at the table?</small></span><span class="chev">⌄</span></button><div class="panel" id="panel1">
@@ -53,6 +53,7 @@ const newPerson = () => ({id:id(),name:""});
 const newItem = () => ({id:id(),name:"",price:"",quantity:"1",mode:"shared",consumers:[],units:{},discount:"",hasDiscount:false,collapsed:false});
 let people, items, current, payerId, latestSummary, pendingSummary, payMode, paid, completed=false;
 const DRAFT_KEY="split.draft.v1:"+location.pathname;
+let shareData=null,shareBlob=null,shareFile=null,fileShareSupported=false,shareGeneration=0;
 const money = cents => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(cents)/100);
 const safe = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // 2. MONEY: parse dollars as integer cents. Never use floating-point dollars for allocation.
@@ -213,7 +214,7 @@ function go(target){
 }
 function openStep(target){
   current=target;
-  if(target!==4&&completed){completed=false;latestSummary="";pendingSummary="";}
+  if(target!==4&&completed){completed=false;latestSummary="";pendingSummary="";clearShareImage();}
   if(target===2) renderItems();
   if(target===4&&!completed) renderResults();
   updateUI();
@@ -318,7 +319,7 @@ function renderReview(rows){
   syncReviewToggle();
 }
 function renderResults(rebuild=true){
-  completed=false;
+  completed=false;clearShareImage();
   const b=bill();$("result").hidden=true;$("shareText").hidden=true;$("status").textContent="";latestSummary="";pendingSummary="";$("confirmSplit").disabled=true;$("confirmSplit").hidden=false;
   $("finalTotal").textContent=b.total===null?"—":money(b.total);$("finalPeople").textContent=people.length+" people";
   $("onePayer").hidden=payMode!=="one";$("manyPayers").hidden=payMode!=="many";
@@ -347,6 +348,7 @@ function renderResults(rebuild=true){
   }
   try{
     const {balances,transfers,reimbursement}=settlement(rows,payments,b.total);
+    shareData={balances,transfers,reimbursement,total:b.total,subtotal:b.sub,tax:b.tax,tip:b.tip,mode:payMode,payer:payMode==="one"?people.find(p=>p.id===payerId).name.trim():""};
     $("resultRows").innerHTML=balances.map(p=>'<div class="result-person"><span class="avatar">'+safe(p.name.trim().slice(0,1).toUpperCase())+'</span><div class="person-info"><strong>'+safe(p.name.trim())+'</strong><small>'+ (p.paid? 'Paid '+money(p.paid)+' · ':'') + (p.balance>0n?'Gets back '+money(p.balance):p.balance<0n?'Owes '+money(-p.balance):'Settled')+'</small><small class="share-breakdown">Items '+money(p.subtotalCents)+' · Tax '+money(p.taxCents)+' · Tip '+money(p.tipCents)+'</small></div><span class="money">'+money(p.cents)+'</span></div>').join("");
     $("transferRows").innerHTML=transfers.length?transfers.map(t=>'<div class="transfer-row"><b>'+safe(t.from.name.trim())+'</b><span>→</span><b>'+safe(t.to.name.trim())+'</b><span class="money">'+money(t.cents)+'</span></div>').join(""):'<p class="hint">Everyone is settled. Nothing to transfer.</p>';
     $("receives").textContent=payMode==="one"?people.find(p=>p.id===payerId).name.trim()+" gets back":"Total to transfer";
@@ -395,6 +397,126 @@ document.addEventListener("click",e=>{
 });
 $("addPerson").addEventListener("click",()=>{if(people.length>=50){$("err1").textContent="Maximum 50 participants.";return;}const p=newPerson();people.push(p);renderPeople();document.querySelector('[data-person="'+p.id+'"]').focus();updateUI();});
 $("addItem").addEventListener("click",()=>{if(items.length>=200){$("err2").textContent="Maximum 200 items.";return;}items.forEach(x=>x.collapsed=itemComplete(x));const x=newItem();items.push(x);renderItems();document.querySelector('[data-item-name="'+x.id+'"]').focus();updateUI();});
+// 7. SHARE CARD: render a private, self-contained PNG from the confirmed settlement.
+function drawShareCard(data,crest){
+  const W=900,P=48,R=W-P,ink="#102238",blue="#0054A5",muted="#52657A",line="#DCE4ED",soft="#EAF1FA";
+  const probe=document.createElement("canvas").getContext("2d");
+  if(!probe)throw Error("Image rendering is unavailable.");
+  const family="Arial, sans-serif";
+  const font=(size,weight=400)=>(weight>=600?"bold ":"normal ")+size+"px "+family;
+  function wrap(value,width,size,weight=400){
+    probe.font=font(size,weight);const result=[];let row="";
+    for(const part of String(value).split(/\s+/)){
+      if(!part)continue;
+      if(probe.measureText((row?row+" ":"")+part).width<=width){row+=(row?" ":"")+part;continue;}
+      if(row){result.push(row);row="";}
+      for(const ch of Array.from(part)){if(row&&probe.measureText(row+ch).width>width){result.push(row);row="";}row+=ch;}
+    }
+    if(row)result.push(row);return result.length?result:[""];
+  }
+  const compact=data.balances.length>4,one=data.mode==="one";
+  const payerLines=one?wrap("Paid by "+data.payer,380,25,500):["Multiple payers"];
+  const names=data.balances.map(p=>wrap(p.name.trim(),compact?183:485,compact?28:34,650));
+  const rowHeights=names.map(a=>compact?Math.max(66,a.length*34+24):Math.max(132,a.length*40+82));
+  const transferNames=data.transfers.map(t=>[wrap(t.from.name.trim(),270,28,600),wrap(t.to.name.trim(),270,28,600)]);
+  const trHeights=transferNames.map(a=>Math.max(67,Math.max(a[0].length,a[1].length)*34+23));
+  const heroH=175+Math.max(36,payerLines.length*32);
+  const paymentLines=one?wrap(data.transfers.length?"If you did not pay the bill, send your individual total to "+data.payer+".":"Everyone is settled.",W-2*P-60,29,600):["Who pays whom"];
+  let H=48+74+30+heroH+42+46+(compact?48:0)+rowHeights.reduce((a,b)=>a+b,0)+
+    (compact?66:0)+38+(one?54+paymentLines.length*37+86:54+trHeights.reduce((a,b)=>a+b,0)+(data.transfers.length?0:48)+72)+
+    42+48+22+(crest?65:0)+42+40;
+  const scale=Math.min(1,7900/H,Math.sqrt(11000000/(W*H)));
+  const canvas=document.createElement("canvas");canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);
+  const c=canvas.getContext("2d");if(!c)throw Error("Image rendering is unavailable.");
+  c.scale(scale,scale);c.fillStyle="#FFFFFF";c.fillRect(0,0,W,H);
+  function rect(x,y,w,h,r,fill){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();c.fillStyle=fill;c.fill();}
+  function text(value,x,y,size,weight=400,color=ink,align="left",maxWidth=Infinity){
+    let v=String(value);c.font=font(size,weight);while(size>12&&c.measureText(v).width>maxWidth){size--;c.font=font(size,weight);}
+    c.textAlign=align;c.textBaseline="middle";c.fillStyle=color;if(Number.isFinite(maxWidth))c.fillText(v,x,y,maxWidth);else c.fillText(v,x,y);
+  }
+  function multi(lines,x,top,size,weight=400,color=ink,step=34){lines.forEach((v,i)=>text(v,x,top+i*step,size,weight,color));}
+  function rule(y,x=P,x2=R){c.beginPath();c.strokeStyle=line;c.lineWidth=2;c.moveTo(x,y);c.lineTo(x2,y);c.stroke();}
+  let y=48;
+  rect(P,y,72,72,18,blue);text("s.",P+36,y+37,43,750,"#FFFFFF","center");
+  text("split.",P+92,y+25,45,750);text("Split the bill.",P+92,y+58,23,400,muted);text("USD",R,y+38,24,600,muted,"right");
+  y+=104;rect(P,y,W-2*P,heroH,24,blue);
+  text("Total bill",P+28,y+39,28,500,"#DCEBFA");
+  text(money(data.total),P+28,y+106,69,750,"#FFFFFF","left",W-2*P-56);
+  text(data.balances.length+" people",P+28,y+157,25,500,"#FFFFFF");
+  payerLines.forEach((v,i)=>text(v,R-28,y+157+i*32,25,500,"#FFFFFF","right",380));
+  y+=heroH+42;
+  text("Everyone’s share",P,y+21,33,700);y+=46;
+  if(compact){
+    const col=[P,440,575,710,R],widths=[183,136,125,125,127];
+    ["Name","Items","Tax","Tip","Total"].forEach((v,i)=>text(v,col[i],y+20,23,650,muted,i?"right":"left"));y+=48;rule(y);
+    data.balances.forEach((p,i)=>{
+      const h=rowHeights[i];multi(names[i],col[0],y+(h-(names[i].length-1)*34)/2,28,650);
+      [p.subtotalCents,p.taxCents,p.tipCents,p.cents].forEach((v,j)=>text(money(v),col[j+1],y+h/2,j===3?28:25,j===3?700:400,j===3?blue:ink,"right",widths[j+1]));
+      y+=h;rule(y);
+    });
+    text("Total",P,y+33,28,700);[data.subtotal,data.tax,data.tip,data.total].forEach((v,j)=>text(money(v),col[j+1],y+33,j===3?28:25,700,j===3?blue:ink,"right",widths[j+1]));y+=66;
+  }else{
+    data.balances.forEach((p,i)=>{
+      const h=rowHeights[i];rect(P,y+5,W-2*P,h-13,14,soft);
+      multi(names[i],P+20,y+35,34,650,ink,40);text(money(p.cents),R-20,y+35,37,750,blue,"right",250);
+      const yy=y+h-39,xx=[P+20,P+290,P+530];
+      ["Items "+money(p.subtotalCents),"Tax "+money(p.taxCents),"Tip "+money(p.tipCents)].forEach((v,j)=>text(v,xx[j],yy,25,500,muted,"left",j===0?260:230));
+      y+=h;
+    });
+  }
+  y+=38;
+  if(one){
+    const h=54+paymentLines.length*37+86;rect(P,y,W-2*P,h,20,soft);
+    text("Payment instructions",P+22,y+28,24,600,muted);
+    multi(paymentLines,P+22,y+68,29,600,ink,37);
+    const yy=y+54+paymentLines.length*37+30;
+    rule(yy-22,P+22,R-22);text("Total to reimburse",P+22,yy+13,27,650);
+    text(money(data.reimbursement),R-22,yy+13,35,750,blue,"right",300);y+=h;
+  }else{
+    text("Who pays whom",P,y+21,33,700);y+=54;
+    if(!data.transfers.length){text("Everyone is settled.",P,y+22,27,500,muted);y+=48;}
+    data.transfers.forEach((t,i)=>{
+      const h=trHeights[i],names=transferNames[i];
+      multi(names[0],P,y+(h-(names[0].length-1)*34)/2,28,600);
+      text("→",P+286,y+h/2,28,600,muted,"center");
+      multi(names[1],P+317,y+(h-(names[1].length-1)*34)/2,28,600);
+      text(money(t.cents),R,y+h/2,29,700,blue,"right",185);y+=h;rule(y);
+    });
+    rect(P,y+6,W-2*P,60,12,soft);text("Total to transfer",P+17,y+36,27,650);text(money(data.reimbursement),R-17,y+36,32,750,blue,"right",300);y+=72;
+  }
+  y+=42;c.font=font(25,600);const markX=(W-c.measureText("Matches receipt").width-32)/2;c.beginPath();c.strokeStyle=blue;c.lineWidth=4;c.lineCap="round";c.lineJoin="round";c.moveTo(markX,y+20);c.lineTo(markX+7,y+27);c.lineTo(markX+20,y+11);c.stroke();text("Matches receipt",markX+32,y+20,25,600,blue);y+=48;rule(y);y+=22;
+  if(crest){const ratio=crest.naturalWidth&&crest.naturalHeight?crest.naturalWidth/crest.naturalHeight:1,w=Math.min(56,56*ratio),h=w/ratio;c.drawImage(crest,(W-w)/2,y,w,h);y+=65;}
+  text("Made by Nico",W/2,y+20,23,500,muted,"center");
+  return canvas;
+}
+function clearShareImage(){
+  shareGeneration++;shareData=null;shareBlob=null;shareFile=null;fileShareSupported=false;
+  $("share").disabled=false;$("share").textContent="Share split";
+}
+async function prepareShareImage(){
+  const token=++shareGeneration;shareBlob=null;shareFile=null;fileShareSupported=false;
+  const button=$("share");button.disabled=true;button.textContent="Preparing image…";
+  const finish=(blob)=>{
+    if(token!==shareGeneration||!completed)return;
+    shareBlob=blob;button.disabled=false;
+    if(!blob){button.textContent="Share text summary";$("status").textContent="Image unavailable. You can still share the text summary.";return;}
+    try{shareFile=new File([blob],"split-summary.png",{type:"image/png"});fileShareSupported=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[shareFile]}));}catch(_){fileShareSupported=false;}
+    button.textContent=fileShareSupported?"Share split":"Download split image";
+  };
+  try{
+    const crest=document.querySelector(".signature img");
+    if(crest&&!crest.complete&&crest.decode){try{await crest.decode();}catch(_){}}
+    if(token!==shareGeneration||!completed)return;
+    const loaded=crest&&crest.complete&&crest.naturalWidth>0?crest:null;
+    drawShareCard(shareData,loaded).toBlob(finish,"image/png");
+  }catch(_){finish(null);}
+}
+function downloadShareImage(){
+  if(!shareBlob)return;
+  const url=URL.createObjectURL(shareBlob),a=document.createElement("a");a.href=url;a.download="split-summary.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("status").textContent="PNG download requested.";
+}
+
 async function copySummary(){
   if(!latestSummary)return;
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(latestSummary);$("status").textContent="Summary copied.";return;}}catch(_){}
@@ -410,11 +532,19 @@ $("reviewRows").addEventListener("toggle",syncReviewToggle,true);
 $("confirmSplit").addEventListener("click",()=>{
   if(!pendingSummary||$("confirmSplit").disabled)return;
   completed=true;latestSummary=pendingSummary;$("result").hidden=false;$("confirmSplit").hidden=true;updateUI();
+  prepareShareImage();
   $("result").scrollIntoView({block:"start",behavior:"smooth"});
 });
 $("copy").addEventListener("click",copySummary);
 $("share").addEventListener("click",async()=>{
   if(!latestSummary)return;
+  if(shareBlob){
+    if(fileShareSupported&&shareFile){
+      try{await navigator.share({files:[shareFile],title:"split. — Payment summary"});$("status").textContent="Share completed.";return;}
+      catch(e){if(e.name==="AbortError")return;fileShareSupported=false;$("share").textContent="Download split image";$("status").textContent="Image sharing unavailable. Tap Download split image instead.";return;}
+    }
+    downloadShareImage();return;
+  }
   if(navigator.share){try{await navigator.share({title:"split. — Payment summary",text:latestSummary});$("status").textContent="Summary shared.";return;}catch(e){if(e.name==="AbortError")return;}}
   await copySummary();
 });
@@ -445,7 +575,7 @@ function restoreDraft(){
   }catch(_){return false;}
 }
 function reset(){
-  completed=false;people=[newPerson(),newPerson()];items=[newItem()];payerId=null;payMode="one";paid={};current=1;latestSummary="";pendingSummary="";$("confirmSplit").disabled=true;$("confirmSplit").hidden=false;$("reviewRows").innerHTML="";syncReviewToggle();
+  clearShareImage();completed=false;people=[newPerson(),newPerson()];items=[newItem()];payerId=null;payMode="one";paid={};current=1;latestSummary="";pendingSummary="";$("confirmSplit").disabled=true;$("confirmSplit").hidden=false;$("reviewRows").innerHTML="";syncReviewToggle();
   $("taxMode").value=$("tipMode").value="amount";$("tax").value=$("tip").value="0";$("receipt").value="";
   for(let i=1;i<=4;i++)$("err"+i).textContent="";
   $("result").hidden=true;$("shareText").hidden=true;$("status").textContent="";
