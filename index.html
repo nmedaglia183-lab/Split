@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173d35">
+<title>split. | Fair shares</title>
+<style>
+:root{--ink:#18332d;--green:#173d35;--accent:#28765f;--muted:#60736d;--paper:#f5f7f4;--line:#dce5df;--white:#fff;--soft:#eaf3ed;--error:#a23836;--shadow:0 8px 28px #183d3509}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #72ab96;outline-offset:2px}main{max-width:620px;margin:auto;padding:28px 20px 44px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.logo{width:48px;height:48px;display:grid;place-items:center;background:var(--green);color:white;border-radius:15px;font-size:25px;font-weight:750;letter-spacing:-2px}.brand h1{font-size:34px;letter-spacing:-2px;line-height:1;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}.version{margin-left:auto;color:var(--muted);font-size:12px}.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.progress span{height:5px;background:#dce5df;border-radius:8px}.progress .filled{background:var(--accent)}#stepLabel{color:var(--muted);font-size:12px;margin:9px 0 18px}.section{background:white;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}.head{width:100%;border:0;background:transparent;text-align:left;color:inherit;display:flex;gap:12px;align-items:center;padding:17px 16px;min-height:74px}.stepnum{border:1px solid #c4d4ca;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--muted);font-weight:650;flex:none}.active .stepnum,.done .stepnum{background:var(--green);border-color:var(--green);color:white}.head strong{display:block;font-size:16px;line-height:1.3}.head small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.chev{margin-left:auto;font-size:18px;color:var(--muted)}.panel{border-top:1px solid var(--line);padding:18px 16px 20px}.panel[hidden]{display:none}.hint{margin:0 0 14px;color:var(--muted);font-size:13px}.row{display:flex;align-items:center;gap:9px}.stack{display:grid;gap:10px}.field{display:grid;gap:6px;min-width:0}.field>span,label{font-size:13px;font-weight:650}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}input,select,textarea{width:100%;min-width:0;border:1px solid #cddbd2;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font-size:16px}input::placeholder{color:#87958d}input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--error)}.person-row input{flex:1}.btn{border:1px solid var(--line);background:white;color:var(--green);padding:12px 16px;border-radius:11px;font-weight:650;min-height:44px}.primary{background:var(--green);color:#fff;border-color:var(--green);width:100%;margin-top:16px}.outline{border-color:#a8c1b2;width:100%;margin-top:12px}.iconbtn{flex:none;border:1px solid var(--line);background:white;border-radius:10px;width:44px;height:44px;color:var(--muted);font-size:19px}.item{border:1px solid var(--line);border-radius:13px;padding:13px;display:grid;gap:12px}.item-title{font-weight:650;font-size:13px;color:var(--muted)}.item-title .iconbtn{margin-left:auto;width:36px;height:36px;min-height:36px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid #cddbd2;color:var(--ink);padding:9px 11px;border-radius:9px;min-height:40px;max-width:100%;overflow-wrap:anywhere}.chip[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--green);font-weight:650}.chip[aria-pressed=true]::before{content:"✓";color:var(--accent)}.chip[aria-pressed=false]::before{content:"○";color:#9aada2}.everyone{width:100%;justify-content:flex-start}.preview{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--green)}.summary{background:var(--soft);border-radius:12px;padding:13px 14px;display:grid;gap:7px;margin-top:14px}.line{display:flex;justify-content:space-between;gap:12px;align-items:center}.line strong,.money{font-variant-numeric:tabular-nums;white-space:nowrap}.totalLine{border-top:1px solid #c3d8ca;padding-top:9px;font-weight:700}.notice{font-size:13px;line-height:1.4;margin:12px 0 0;color:var(--error);background:#fff1f0;border-radius:9px;padding:10px 12px}.notice:empty{display:none}.subtle{font-size:12px;color:var(--muted);margin:8px 0 0}.hero{background:var(--green);color:white;border-radius:15px;padding:20px;margin-bottom:17px}.hero small{color:#d0e5da}.hero strong{font-size:38px;letter-spacing:-1.5px;display:block;line-height:1.25}.hero .line{margin-top:10px;font-size:12px}.check{color:#c6ead7}.result-person{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.avatar{display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:50%;background:var(--soft);font-weight:700;color:var(--green)}.person-info{flex:1;min-width:0;overflow-wrap:anywhere}.person-info strong{display:block}.person-info small{color:var(--muted)}.result-person .money{font-weight:700}.reimburse{margin-top:17px;display:flex;align-items:center;justify-content:space-between;gap:10px}.reimburse span{color:var(--accent);font-size:25px;font-weight:700;white-space:nowrap}.sharetext{margin-top:12px;min-height:140px;resize:vertical;font-size:14px}footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;color:var(--muted);font-size:12px}footer button{border:0;color:var(--muted);background:transparent;text-decoration:underline;padding:10px 0}#status{min-height:1em;font-size:13px;color:var(--accent);margin-top:8px} [hidden]{display:none!important}
+@media(max-width:420px){main{padding:20px 12px 30px}.panel{padding:14px 12px 16px}.head{padding:15px 12px}.two{gap:8px}.hero strong{font-size:33px}.reimburse span{font-size:22px}.item{padding:10px}.brand{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Good food. Fair shares.</p></div><div class="version">V1.0</div></header>
+<div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div id="stepLabel" aria-live="polite"></div>
+<section class="section" id="section1"><button class="head" data-open="1" aria-controls="panel1"><span class="stepnum">1</span><span><strong>Participants</strong><small id="sub1">Who's at the table?</small></span><span class="chev">⌄</span></button><div class="panel" id="panel1">
+<p class="hint">Add everyone who is splitting this bill.</p><div id="people" class="stack"></div><button type="button" class="btn outline" id="addPerson">+ Add participant</button><div id="err1" class="notice" role="alert"></div><button class="btn primary" data-next="2">Continue</button>
+</div></section>
+<section class="section" id="section2"><button class="head" data-open="2" aria-controls="panel2"><span class="stepnum">2</span><span><strong>Food &amp; drinks</strong><small id="sub2">Add each item and its consumers</small></span><span class="chev">⌄</span></button><div class="panel" id="panel2" hidden>
+<p class="hint">Enter each item’s full pre-tax price and select everyone who shared it.</p><div id="items" class="stack"></div><button type="button" class="btn outline" id="addItem">+ Add item</button><div class="summary line"><span>Items subtotal</span><strong id="itemSubtotal">$0.00</strong></div><div id="err2" class="notice" role="alert"></div><button class="btn primary" data-next="3">Continue</button>
+</div></section>
+<section class="section" id="section3"><button class="head" data-open="3" aria-controls="panel3"><span class="stepnum">3</span><span><strong>Tax &amp; tip</strong><small id="sub3">Match your receipt</small></span><span class="chev">⌄</span></button><div class="panel" id="panel3" hidden>
+<p class="hint">Enter the exact tax and tip from your receipt, or use a percentage of the pre-tax subtotal.</p>
+<div class="stack">
+<div class="two"><label class="field"><span>Tax type</span><select id="taxMode"><option value="amount">Amount ($)</option><option value="percent">Percentage (%)</option></select></label><label class="field"><span id="taxLabel">Tax ($)</span><input id="tax" inputmode="decimal" value="0" autocomplete="off"></label></div>
+<div class="two"><label class="field"><span>Tip type</span><select id="tipMode"><option value="amount">Amount ($)</option><option value="percent">Percentage (%)</option></select></label><label class="field"><span id="tipLabel">Tip ($)</span><input id="tip" inputmode="decimal" value="0" autocomplete="off"></label></div>
+</div><div class="summary"><div class="line"><span>Items subtotal</span><strong id="billSub">—</strong></div><div class="line"><span>Tax</span><strong id="billTax">—</strong></div><div class="line"><span>Tip</span><strong id="billTip">—</strong></div><div class="line totalLine"><span>Calculated total</span><strong id="billTotal">—</strong></div></div>
+<label class="field" style="margin-top:16px"><span>Actual receipt total including tip ($)</span><input id="receipt" inputmode="decimal" placeholder="0.00" autocomplete="off"></label><p class="subtle">This independent check ensures your split matches what was paid. All amounts are in USD.</p><div id="receiptCheck" class="subtle" aria-live="polite"></div><div id="err3" class="notice" role="alert"></div><button class="btn primary" data-next="4">Continue</button>
+</div></section>
+<section class="section" id="section4"><button class="head" data-open="4" aria-controls="panel4"><span class="stepnum">4</span><span><strong>Your split</strong><small id="sub4">See who owes whom</small></span><span class="chev">⌄</span></button><div class="panel" id="panel4" hidden>
+<div class="hero"><small>Total bill</small><strong id="finalTotal">—</strong><div class="line"><span id="finalPeople"></span><span class="check">✓ Reconciled</span></div></div>
+<label class="field"><span>Who paid the entire bill?</span><select id="payer"></select></label><div id="err4" class="notice" role="alert"></div><div id="result" hidden><h3 style="font-size:15px;margin:20px 0 0">Payment summary</h3><div id="resultRows"></div><div class="reimburse"><div><strong id="receives"></strong><div class="subtle">Total to be reimbursed</div></div><span id="reimburseAmount"></span></div><p class="subtle">Tax and tip are allocated in proportion to consumption. Final cents are balanced automatically.</p><button class="btn primary" id="share">Share split</button><button class="btn outline" id="copy">Copy summary</button><textarea class="sharetext" id="shareText" aria-label="Shareable payment summary" readonly hidden></textarea><div id="status" role="status"></div></div>
+</div></section>
+<footer><span>Private · Offline · USD</span><button id="reset">Start a new bill</button></footer>
+</main>
+<script>
+"use strict";
+// 1. STATE: the data behind the UI. Stable IDs keep assignments intact when names change.
+const $ = id => document.getElementById(id);
+let serial = 0;
+const id = () => ++serial;
+const newPerson = () => ({id:id(),name:""});
+const newItem = () => ({id:id(),name:"",price:"",consumers:[]});
+let people, items, current, payerId, latestSummary;
+const money = cents => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(cents)/100);
+const safe = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// 2. MONEY: parse dollars as integer cents. Never use floating-point dollars for allocation.
+function parseCents(value) {
+  const s=String(value).trim();
+  if(!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(s)) return null;
+  const [whole="",fraction=""]=s.split(".");
+  const n=BigInt(whole||"0")*100n+BigInt(fraction.padEnd(2,"0")||"0");
+  return n<=999999999n ? n : null;
+}
+function percentCharge(subtotal,value,mode) {
+  if(mode==="amount") return parseCents(value);
+  const s=String(value).trim();
+  if(!/^(?:\d+(?:\.\d{0,4})?|\.\d{1,4})$/.test(s)) return null;
+  const [w="",f=""]=s.split(".");
+  const rate=BigInt(w||"0")*10000n+BigInt(f.padEnd(4,"0")||"0");
+  if(rate>10000000n) return null;
+  return (subtotal*rate+500000n)/1000000n;
+}
+function sumItems(list) {return list.reduce((sum,item)=>sum+(parseCents(item.price)??0n),0n);}
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+// 3. ALGORITHM: exact rational consumption weights, then largest-remainder rounding.
+function splitBill(participants,products,tax,tip,receipt) {
+  if(!participants.length || new Set(participants.map(p=>p.id)).size!==participants.length) throw Error("Invalid participants.");
+  const ids=new Set(participants.map(p=>p.id));
+  if(!products.length || products.some(x=>parseCents(x.price)===null || !x.consumers.length || new Set(x.consumers).size!==x.consumers.length || x.consumers.some(p=>!ids.has(p)))) throw Error("Invalid items.");
+  if(tax===null||tip===null||receipt===null||tax<0n||tip<0n) throw Error("Invalid bill amounts.");
+  const subtotal=sumItems(products),total=subtotal+tax+tip;
+  if(subtotal<=0n || total!==receipt) throw Error("Receipt total does not match.");
+  // A common denominator represents fractional item cents exactly, even for thirds.
+  const denominator=products.reduce((d,x)=>lcm(d,BigInt(x.consumers.length)),1n);
+  const weights=new Map(participants.map(p=>[p.id,0n]));
+  for(const product of products){
+    const share=parseCents(product.price)*denominator/BigInt(product.consumers.length);
+    for(const personId of product.consumers) weights.set(personId,weights.get(personId)+share);
+  }
+  const combined=subtotal*denominator;
+  // Taxes and tips are proportional, so total shares use the same consumption weights.
+  const result=participants.map((p,index)=>{
+    const numerator=weights.get(p.id)*total;
+    return {...p,index,cents:numerator/combined,remainder:numerator%combined};
+  });
+  let missing=total-result.reduce((s,p)=>s+p.cents,0n);
+  const order=[...result].sort((a,b)=>a.remainder===b.remainder?a.index-b.index:a.remainder>b.remainder?-1:1);
+  for(let i=0;missing>0n;i++,missing--) order[i].cents++;
+  if(result.reduce((s,p)=>s+p.cents,0n)!==receipt) throw Error("Internal reconciliation failed.");
+  return result;
+}
+function settlement(rows,payer,total){
+  const own=rows.find(p=>p.id===payer);
+  if(!own) throw Error("Choose who paid the bill.");
+  const transfers=rows.filter(p=>p.id!==payer);
+  const reimbursement=transfers.reduce((s,p)=>s+p.cents,0n);
+  if(reimbursement+own.cents!==total) throw Error("Settlement reconciliation failed.");
+  return {own,transfers,reimbursement};
+}
+// 4. VALIDATION: errors block forward navigation and never publish an inconsistent result.
+function validatePeople(){
+  if(people.length<2) return "Add at least two participants.";
+  const names=people.map(p=>p.name.trim());
+  if(names.some(n=>!n)) return "Enter a name for every participant.";
+  if(new Set(names.map(n=>n.toLowerCase())).size!==names.length) return "Use a unique name for each participant.";
+  return "";
+}
+function validateItems(){
+  if(!items.length) return "Add at least one item.";
+  for(let i=0;i<items.length;i++){
+    const x=items[i],title="Item "+(i+1);
+    if(!x.name.trim()) return title+": enter an item name.";
+    if(parseCents(x.price)===null) return title+": enter a valid non-negative price (up to two decimals).";
+    if(!x.consumers.length || x.consumers.some(p=>!people.some(a=>a.id===p))) return title+": select at least one consumer.";
+  }
+  if(sumItems(items)<=0n) return "The items subtotal must be greater than zero.";
+  return "";
+}
+function bill(){
+  const sub=sumItems(items),tax=percentCharge(sub,$("tax").value,$("taxMode").value),tip=percentCharge(sub,$("tip").value,$("tipMode").value),receipt=parseCents($("receipt").value);
+  return {sub,tax,tip,receipt,total:tax===null||tip===null?null:sub+tax+tip};
+}
+function validateBill(){
+  const b=bill();
+  if(b.tax===null||b.tip===null) return "Enter valid tax and tip values. Use 0 if none.";
+  if(b.receipt===null) return "Enter the actual receipt total (up to two decimals).";
+  if(b.total!==b.receipt) return "Receipt mismatch: "+money(b.total>b.receipt?b.total-b.receipt:b.receipt-b.total)+" difference. Review items, tax and tip.";
+  return "";
+}
+const validators=[validatePeople,validateItems,validateBill];
+function go(target){
+  for(let s=1;s<target;s++){
+    const error=validators[s-1]();
+    if(error){openStep(s);$("err"+s).textContent=error;return;}
+  }
+  openStep(target);
+}
+function openStep(target){
+  current=target;
+  if(target===2) renderItems();
+  if(target===4) renderResults();
+  updateUI();
+  if(target!==1) $("section"+target).scrollIntoView({block:"start",behavior:"smooth"});
+}
+function updateUI(){
+  const errors=validators.map(f=>f());
+  for(let i=1;i<=4;i++){
+    const section=$("section"+i),head=section.querySelector(".head");
+    const done=i<current&&!errors.slice(0,i).some(Boolean);
+    section.classList.toggle("active",i===current);
+    section.classList.toggle("done",done);
+    head.setAttribute("aria-expanded",String(i===current));
+    head.querySelector(".stepnum").textContent=done?"✓":i;
+    head.querySelector(".chev").textContent=i===current?"⌃":"⌄";
+    $("panel"+i).hidden=i!==current;
+    document.querySelectorAll(".progress span")[i-1].classList.toggle("filled",i<=current);
+    if(i<4&&$("err"+i).textContent) $("err"+i).textContent=errors[i-1];
+  }
+  $("stepLabel").textContent="Step "+current+" of 4";
+  $("sub1").textContent=people.length+" participant"+(people.length===1?"":"s");
+  $("sub2").textContent=items.length+" item"+(items.length===1?"":"s")+" · "+money(sumItems(items));
+  const b=bill();
+  $("sub3").textContent=b.total!==null&&b.receipt===b.total?"Receipt matched · "+money(b.total):"Match your receipt";
+  $("sub4").textContent=current===4&&payerId?"Payment summary ready":"See who owes whom";
+  $("itemSubtotal").textContent=money(b.sub);
+  $("billSub").textContent=money(b.sub);
+  $("billTax").textContent=b.tax===null?"—":money(b.tax);
+  $("billTip").textContent=b.tip===null?"—":money(b.tip);
+  $("billTotal").textContent=b.total===null?"—":money(b.total);
+  $("taxLabel").textContent=$("taxMode").value==="amount"?"Tax ($)":"Tax (%)";
+  $("tipLabel").textContent=$("tipMode").value==="amount"?"Tip ($)":"Tip (%)";
+  $("receiptCheck").textContent=b.receipt===null||b.total===null?"":b.receipt===b.total?"✓ Receipt matches":"Difference: "+money(b.receipt>b.total?b.receipt-b.total:b.total-b.receipt);
+}
+// 5. UI: build the editable participants and item cards. Text supplied by users is escaped.
+function renderPeople(){
+  $("people").innerHTML=people.map((p,i)=>'<div class="row person-row"><input aria-label="Participant '+(i+1)+'" data-person="'+p.id+'" placeholder="Name '+(i+1)+'" maxlength="60" autocomplete="off" value="'+safe(p.name)+'"><button type="button" class="iconbtn" data-remove-person="'+p.id+'" aria-label="Remove participant '+(i+1)+'" '+(people.length<=2?'disabled':'')+'>×</button></div>').join("");
+}
+function renderItems(){
+  $("items").innerHTML=items.map((x,i)=>'<article class="item" data-item="'+x.id+'"><div class="row item-title"><span>Item '+(i+1)+'</span><button type="button" class="iconbtn" data-remove-item="'+x.id+'" aria-label="Remove item '+(i+1)+'">×</button></div><div class="two"><label class="field"><span>Item name</span><input data-item-name="'+x.id+'" placeholder="e.g. Pizza" maxlength="100" value="'+safe(x.name)+'"></label><label class="field"><span>Price ($)</span><input data-item-price="'+x.id+'" inputmode="decimal" placeholder="0.00" value="'+safe(x.price)+'"></label></div><div class="field"><span>Who shared this item?</span><button class="chip everyone" data-everyone="'+x.id+'" aria-pressed="'+(people.length>0&&x.consumers.length===people.length)+'">Everyone</button><div class="chips">'+people.map(p=>'<button class="chip" data-consumer="'+p.id+'" data-for="'+x.id+'" aria-pressed="'+x.consumers.includes(p.id)+'">'+safe(p.name.trim()||"Unnamed")+'</button>').join("")+'</div></div><div class="preview" id="preview'+x.id+'"></div></article>').join("");
+  items.forEach(updateItem);
+}
+function updateItem(x){
+  const card=$("preview"+x.id);
+  if(!card)return;
+  const n=x.consumers.length,c=parseCents(x.price);
+  card.textContent=n===0?"Select at least one person":n+" selected"+(c===null?"":" · approx. "+money(Number(c)/n)+" per person");
+  const wrapper=card.closest(".item");
+  wrapper.querySelector("[data-everyone]").setAttribute("aria-pressed",String(people.length>0&&n===people.length));
+  wrapper.querySelectorAll("[data-consumer]").forEach(btn=>btn.setAttribute("aria-pressed",String(x.consumers.includes(Number(btn.dataset.consumer)))));
+}
+function renderResults(){
+  $("result").hidden=true;$("shareText").hidden=true;$("status").textContent="";latestSummary="";
+  const b=bill();
+  $("finalTotal").textContent=b.total===null?"—":money(b.total);
+  $("finalPeople").textContent=people.length+" participants";
+  $("payer").innerHTML='<option value="">Select a participant</option>'+people.map(p=>'<option value="'+p.id+'">'+safe(p.name.trim())+'</option>').join("");
+  $("payer").value=payerId||"";
+  if(!payerId){$("err4").textContent="";return;}
+  try{
+    const rows=splitBill(people,items,b.tax,b.tip,b.receipt);
+    const {own,transfers,reimbursement}=settlement(rows,payerId,b.total);
+    $("err4").textContent="";
+    $("resultRows").innerHTML=rows.map(p=>'<div class="result-person"><span class="avatar">'+safe(p.name.trim().slice(0,1).toUpperCase())+'</span><div class="person-info"><strong>'+safe(p.name.trim())+'</strong><small>'+safe(p.id===payerId?"Paid the bill · Own share":p.cents===0n?"Nothing to transfer":"Transfer to "+own.name.trim())+'</small></div><span class="money">'+money(p.cents)+'</span></div>').join("");
+    $("receives").textContent=own.name.trim()+" receives";
+    $("reimburseAmount").textContent=money(reimbursement);
+    latestSummary=["split. — Payment summary","Total bill: "+money(b.total),"Paid by: "+own.name.trim(),"","Transfers:",...transfers.map(p=>p.name.trim()+" → "+own.name.trim()+": "+money(p.cents)), "", "Payer's own share: "+money(own.cents),"Total reimbursement: "+money(reimbursement),"Reconciled ✓"].join("\n");
+    $("shareText").value=latestSummary;
+    $("result").hidden=false;
+  }catch(e){$("err4").textContent=e.message;}
+}
+// 6. EVENTS: respond to user actions. No external libraries or internet requests.
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.person){people.find(p=>p.id===Number(t.dataset.person)).name=t.value;}
+  if(t.dataset.itemName){items.find(x=>x.id===Number(t.dataset.itemName)).name=t.value;}
+  if(t.dataset.itemPrice){const x=items.find(x=>x.id===Number(t.dataset.itemPrice));x.price=t.value;updateItem(x);}
+  updateUI();
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="payer"){payerId=Number(e.target.value)||null;renderResults();}
+  updateUI();
+});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.open)go(Number(d.open));
+  if(d.next)go(Number(d.next));
+  if(d.removePerson){
+    if(people.length<=2)return;
+    const n=Number(d.removePerson);
+    people=people.filter(p=>p.id!==n);items.forEach(x=>x.consumers=x.consumers.filter(a=>a!==n));if(payerId===n)payerId=null;renderPeople();
+  }
+  if(d.removeItem){items=items.filter(x=>x.id!==Number(d.removeItem));renderItems();}
+  if(d.everyone){const x=items.find(x=>x.id===Number(d.everyone));x.consumers=x.consumers.length===people.length?[]:people.map(p=>p.id);updateItem(x);}
+  if(d.consumer){const x=items.find(x=>x.id===Number(d.for)),n=Number(d.consumer);x.consumers=x.consumers.includes(n)?x.consumers.filter(a=>a!==n):[...x.consumers,n];updateItem(x);}
+  updateUI();
+});
+$("addPerson").addEventListener("click",()=>{if(people.length>=50){$("err1").textContent="Maximum 50 participants.";return;}const p=newPerson();people.push(p);renderPeople();document.querySelector('[data-person="'+p.id+'"]').focus();updateUI();});
+$("addItem").addEventListener("click",()=>{if(items.length>=200){$("err2").textContent="Maximum 200 items.";return;}const x=newItem();items.push(x);renderItems();document.querySelector('[data-item-name="'+x.id+'"]').focus();updateUI();});
+async function copySummary(){
+  if(!latestSummary)return;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(latestSummary);$("status").textContent="Summary copied.";return;}}catch(_){}
+  $("shareText").hidden=false;$("shareText").focus();$("shareText").select();
+  try{if(document.execCommand("copy")){$("status").textContent="Summary copied.";return;}}catch(_){}
+  $("status").textContent="Select and copy the summary manually.";
+}
+$("copy").addEventListener("click",copySummary);
+$("share").addEventListener("click",async()=>{
+  if(!latestSummary)return;
+  if(navigator.share){try{await navigator.share({title:"split. — Payment summary",text:latestSummary});$("status").textContent="Summary shared.";return;}catch(e){if(e.name==="AbortError")return;}}
+  await copySummary();
+});
+function reset(){
+  people=[newPerson(),newPerson()];items=[newItem()];payerId=null;current=1;latestSummary="";
+  $("taxMode").value=$("tipMode").value="amount";$("tax").value=$("tip").value="0";$("receipt").value="";
+  for(let i=1;i<=4;i++)$("err"+i).textContent="";
+  $("result").hidden=true;$("shareText").hidden=true;$("status").textContent="";
+  renderPeople();renderItems();updateUI();window.scrollTo(0,0);
+}
+$("reset").addEventListener("click",()=>{if(confirm("Start a new bill? Your current entries will be cleared."))reset();});
+reset();
+</script>
+</body>
+</html>
