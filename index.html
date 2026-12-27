@@ -23,7 +23,13 @@
 <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="line step-status"><div id="stepLabel" aria-live="polite"></div><span id="draftStatus" role="status"></span></div>
 <section class="section" id="section1"><button class="head" data-open="1" aria-controls="panel1"><span class="stepnum">1</span><span><strong>People</strong><small id="sub1">Who's at the table?</small></span><span class="chev">⌄</span></button><div class="panel" id="panel1">
-<p class="hint">Who are we splitting the bill with?</p><div id="people" class="stack"></div><button type="button" class="btn outline" id="addPerson">+ Add person</button><div id="err1" class="notice" role="alert"></div><button class="btn primary" data-next="2">Continue</button>
+<label class="field" style="margin-bottom:16px">
+  <span>Bill name (optional)</span>
+  <input id="billTitle"
+         placeholder="e.g. Costco, Restaurant..."
+         maxlength="60">
+</label>
+  <p class="hint">Who are we splitting the bill with?</p><div id="people" class="stack"></div><button type="button" class="btn outline" id="addPerson">+ Add person</button><div id="err1" class="notice" role="alert"></div><button class="btn primary" data-next="2">Continue</button>
 </div></section>
 <section class="section" id="section2"><button class="head" data-open="2" aria-controls="panel2"><span class="stepnum">2</span><span><strong>Food &amp; drinks</strong><small id="sub2">What did everyone order?</small></span><span class="chev">⌄</span></button><div class="panel" id="panel2" hidden>
 <p class="hint">Add the food and drinks, then choose who had what. Enter prices before tax.</p><div id="items" class="stack"></div><button type="button" class="btn primary" id="addItem">+ Add item</button><div class="summary line"><span>Items subtotal</span><strong id="itemSubtotal">$0.00</strong></div><div id="err2" class="notice" role="alert"></div><button class="btn outline" data-next="3">Continue</button>
@@ -348,12 +354,12 @@ function renderResults(rebuild=true){
   }
   try{
     const {balances,transfers,reimbursement}=settlement(rows,payments,b.total);
-    shareData={balances,transfers,reimbursement,total:b.total,subtotal:b.sub,tax:b.tax,tip:b.tip,mode:payMode,payer:payMode==="one"?people.find(p=>p.id===payerId).name.trim():""};
+    shareData={title:$("billTitle").value.trim(),balances,transfers,reimbursement,total:b.total,subtotal:b.sub,tax:b.tax,tip:b.tip,mode:payMode,payer:payMode==="one"?people.find(p=>p.id===payerId).name.trim():""};
     $("resultRows").innerHTML=balances.map(p=>'<div class="result-person"><span class="avatar">'+safe(p.name.trim().slice(0,1).toUpperCase())+'</span><div class="person-info"><strong>'+safe(p.name.trim())+'</strong><small>'+ (p.paid? 'Paid '+money(p.paid)+' · ':'') + (p.balance>0n?'Gets back '+money(p.balance):p.balance<0n?'Owes '+money(-p.balance):'Settled')+'</small><small class="share-breakdown">Items '+money(p.subtotalCents)+' · Tax '+money(p.taxCents)+' · Tip '+money(p.tipCents)+'</small></div><span class="money">'+money(p.cents)+'</span></div>').join("");
     $("transferRows").innerHTML=transfers.length?transfers.map(t=>'<div class="transfer-row"><b>'+safe(t.from.name.trim())+'</b><span>→</span><b>'+safe(t.to.name.trim())+'</b><span class="money">'+money(t.cents)+'</span></div>').join(""):'<p class="hint">Everyone is settled. Nothing to transfer.</p>';
     $("receives").textContent=payMode==="one"?people.find(p=>p.id===payerId).name.trim()+" gets back":"Total to transfer";
     $("reimburseAmount").textContent=money(reimbursement);
-    pendingSummary=["split. — The bill","Total: "+money(b.total),"","Individual shares:",...balances.map(p=>p.name.trim()+": "+money(p.cents)+(p.paid?" (paid "+money(p.paid)+")":"")+"\n  Items "+money(p.subtotalCents)+" · Tax "+money(p.taxCents)+" · Tip "+money(p.tipCents)),"","Who pays whom:",...(transfers.length?transfers.map(t=>t.from.name.trim()+" → "+t.to.name.trim()+": "+money(t.cents)):["Everyone is settled."]),"","Total to transfer: "+money(reimbursement)].join("\n");
+    pendingSummary=["split. — "+(shareData.title || "The bill"),"Total: "+money(b.total),"","Individual shares:",...balances.map(p=>p.name.trim()+": "+money(p.cents)+(p.paid?" (paid "+money(p.paid)+")":"")+"\n  Items "+money(p.subtotalCents)+" · Tax "+money(p.taxCents)+" · Tip "+money(p.tipCents)),"","Who pays whom:",...(transfers.length?transfers.map(t=>t.from.name.trim()+" → "+t.to.name.trim()+": "+money(t.cents)):["Everyone is settled."]),"","Total to transfer: "+money(reimbursement)].join("\n");
     $("shareText").value=pendingSummary;$("confirmSplit").disabled=false;
   }catch(e){$("err4").textContent=e.message;}
 }
@@ -440,7 +446,7 @@ function drawShareCard(data,crest){
   rect(P,y,72,72,18,blue);text("s.",P+36,y+37,43,750,"#FFFFFF","center");
   text("split.",P+92,y+25,45,750);text("Split the bill.",P+92,y+58,23,400,muted);text("USD",R,y+38,24,600,muted,"right");
   y+=104;rect(P,y,W-2*P,heroH,24,blue);
-  text("Total bill",P+28,y+39,28,500,"#DCEBFA");
+  text(data.title ? data.title + " · Total bill" : "Total bill",P+28,y+39,28,500,"#DCEBFA","left",W-2*P-56);
   text(money(data.total),P+28,y+106,69,750,"#FFFFFF","left",W-2*P-56);
   text(data.balances.length+" people",P+28,y+157,25,500,"#FFFFFF");
   payerLines.forEach((v,i)=>text(v,R-28,y+157+i*32,25,500,"#FFFFFF","right",380));
@@ -550,13 +556,13 @@ $("share").addEventListener("click",async()=>{
 });
 // Persist only an unfinished bill on this browser; never keep a history.
 function hasDraftData(){
-  return people.length!==2||people.some(p=>p.name.trim())||items.length!==1||items.some(x=>x.name.trim()||x.price!==""||x.quantity!=="1"||x.hasDiscount||x.consumers.length||allocated(x))||$("tax").value!=="0"||$("tip").value!=="0"||$("receipt").value!==""||current!==1;
+return $("billTitle").value.trim()!==""||people.length!==2||people.some(p=>p.name.trim())||items.length!==1||items.some(x=>x.name.trim()||x.price!==""||x.quantity!=="1"||x.hasDiscount||x.consumers.length||allocated(x))||$("tax").value!=="0"||$("tip").value!=="0"||$("receipt").value!==""||current!==1;
 }
 function saveDraft(){
   const status=$("draftStatus");
   try{
     if(completed||!hasDraftData()){localStorage.removeItem(DRAFT_KEY);status.textContent=completed?"Split confirmed":"";return;}
-    localStorage.setItem(DRAFT_KEY,JSON.stringify({version:1,serial,people,items,current,payerId,payMode,paid,tax:$("tax").value,tip:$("tip").value,taxMode:$("taxMode").value,tipMode:$("tipMode").value,receipt:$("receipt").value}));
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({version:1,billTitle:$("billTitle").value,serial,people,items,current,payerId,payMode,paid,tax:$("tax").value,tip:$("tip").value,taxMode:$("taxMode").value,tipMode:$("tipMode").value,receipt:$("receipt").value}));
     status.textContent="Draft saved on device";
   }catch(_){status.textContent=completed?"Split confirmed":"Draft not saved"; }
 }
@@ -569,12 +575,14 @@ function restoreDraft(){
     const ids=new Set(d.people.map(p=>p.id));if(d.items.some(x=>x.consumers.some(id=>!ids.has(id))||Object.keys(x.units).some(id=>!ids.has(Number(id)))))return false;
     people=d.people;items=d.items;serial=Math.max(...allIds,0);current=1;completed=false;latestSummary="";pendingSummary="";
     payerId=ids.has(d.payerId)?d.payerId:null;payMode=d.payMode==="many"?"many":"one";paid=Object.fromEntries(Object.entries(d.paid||{}).filter(([k,v])=>ids.has(Number(k))&&isText(v)));
+   $("billTitle").value=d.billTitle || "";
     for(const key of ["tax","tip","receipt"])$(key).value=isText(d[key])?d[key]:key==="receipt"?"":"0";
     for(const key of ["taxMode","tipMode"])$(key).value=d[key]==="percent"?"percent":"amount";
     renderPeople();renderItems();go(Number.isInteger(d.current)&&d.current>=1&&d.current<=4?d.current:1);return true;
   }catch(_){return false;}
 }
 function reset(){
+  $("billTitle").value="";
   clearShareImage();completed=false;people=[newPerson(),newPerson()];items=[newItem()];payerId=null;payMode="one";paid={};current=1;latestSummary="";pendingSummary="";$("confirmSplit").disabled=true;$("confirmSplit").hidden=false;$("reviewRows").innerHTML="";syncReviewToggle();
   $("taxMode").value=$("tipMode").value="amount";$("tax").value=$("tip").value="0";$("receipt").value="";
   for(let i=1;i<=4;i++)$("err"+i).textContent="";
