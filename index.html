@@ -21,11 +21,12 @@
 
 .import-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}.import-toolbar h3{font-size:16px}.import-toolbar .btn,.import-entry .btn,.import-totals .btn{width:auto}.import-toolbar .btn{min-height:44px;padding:7px 10px;font-size:13px}.import-filter{display:grid;grid-template-columns:1fr 1fr;gap:6px}.import-filter .btn{padding:9px 5px;font-size:13px}.import-filter .btn[aria-pressed=true]{color:var(--blue);background:var(--soft);border-color:var(--accent)}.import-progress{height:5px;background:var(--line);border-radius:5px;overflow:hidden}.import-progress span{display:block;background:var(--accent);height:100%;border-radius:5px}.import-entry{padding:0;gap:0;overflow:hidden}.import-entry[data-invalid=true]{border-color:#c76b63}.import-compact-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:10px}.import-compact-info{min-width:0;overflow-wrap:anywhere}.import-compact-info strong{display:block;font-size:14px}.import-compact-info small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.import-compact-info small[data-state=invalid]{color:var(--error)}.import-compact-info small[data-state=assigned]{color:var(--blue)}.import-compact-head .money{font-size:14px;font-weight:700;white-space:nowrap}.import-edit-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:7px 9px;border:1px solid #A8C1DB;background:white;border-radius:9px;color:var(--blue);font-size:13px;font-weight:650;white-space:nowrap}.import-edit-btn svg{width:14px;height:14px;flex:none}.import-editor{display:grid;gap:10px;padding:10px;border-top:1px solid var(--line);background:#fff}.import-editor .btn{width:100%}.import-editor .discount-link{width:auto}.import-editor .item-title{margin:0}.import-editor .import-remove{width:auto;justify-self:end;color:var(--error);font-size:13px;padding:7px 12px;min-height:44px}.import-totals{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}.import-totals .line{gap:8px;align-items:baseline}.import-totals .line span:first-child{min-width:0;overflow-wrap:anywhere}.import-totals .line strong{font-variant-numeric:tabular-nums;white-space:nowrap}.import-totals details summary{cursor:pointer;color:var(--blue);font-weight:650;padding:9px 0;min-height:44px}.import-totals details[open] summary{margin-bottom:7px}.import-totals .totalLine{border-top:1px solid var(--line);padding-top:8px;font-size:17px}.import-status{font-size:13px}.import-status strong{font-size:15px}.import-status[data-error=false][data-match=true]{background:#EAF5EC;color:#246A39}.import-empty{font-size:13px;color:var(--muted);text-align:center;padding:12px}.import-inner{padding:14px}.import-dialog{overscroll-behavior:contain}@media(max-width:350px){.import-inner{padding:10px}.import-compact-head{gap:6px;padding:8px}.import-edit-btn{padding:6px}.import-compact-head .money{font-size:13px}.import-editor{padding:8px}}
 .import-step{display:grid;gap:9px;border-bottom:1px solid var(--line);padding-bottom:12px}.import-step h3{font-size:16px}.import-step .hint{font-size:13px}.import-text-btn{min-height:44px;background:none;border:0;color:var(--blue);font-size:13px;font-weight:650;padding:6px;text-align:center;cursor:pointer}.import-step a{font-size:13px}#importManual summary{color:var(--blue);cursor:pointer;text-align:center;font-size:13px;font-weight:650;padding:10px;min-height:44px}#importManual[open] summary{margin-bottom:4px}#importCopyStatus:empty,#importPasteError:empty{display:none}#importPromptText{min-height:100px}
+.import-stage-progress{display:grid;grid-template-columns:1fr 1fr;gap:5px}.import-stage-progress span{height:4px;border-radius:4px;background:var(--blue)}.import-stage-progress #importStageSecond{background:var(--line)}.import-stage-progress #importStageSecond[data-active=true]{background:var(--blue)}#importStageLabel{text-align:center}.import-stage-hero{display:grid;justify-items:center;text-align:center;gap:10px;padding:14px 6px 18px}.import-stage-hero h3{font-size:23px;line-height:1.2}.import-stage-hero .hint{max-width:32ch;font-size:14px}.import-stage-icon{display:grid;place-items:center;width:70px;height:70px;border-radius:20px;background:var(--soft);color:var(--blue)}.import-stage-icon svg{width:34px;height:34px}#importMore summary{color:var(--muted);cursor:pointer;text-align:center;font-size:13px;font-weight:650;padding:10px;min-height:44px}#importMore[open] summary{margin-bottom:4px}#importMore .stack{border:1px solid var(--line);border-radius:10px;padding:5px}#importMore a{font-size:13px;padding:8px}#importScanAgain{border-top:1px solid var(--line);color:var(--muted);border-radius:0}#importPromptFallback textarea{min-height:110px}
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Split the bill.</p></div><div class="brand-actions"><button type="button" id="reset" class="new-bill">Start a new bill</button><span class="version">V1.3.2</span></div></header>
+<header class="brand"><div class="logo" aria-hidden="true">s.</div><div><h1>split.</h1><p>Split the bill.</p></div><div class="brand-actions"><button type="button" id="reset" class="new-bill">Start a new bill</button><span class="version">V1.3.3</span></div></header>
 <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="line step-status"><div id="stepLabel" aria-live="polite"></div><span id="draftStatus" role="status"></span></div>
 <section class="section" id="section1"><button class="head" data-open="1" aria-controls="panel1"><span class="stepnum">1</span><span><strong>People</strong><small id="sub1">Who's at the table?</small></span><span class="chev">⌄</span></button><div class="panel" id="panel1">
@@ -59,17 +60,22 @@
 <dialog id="importDialog" class="import-dialog" aria-labelledby="importHeading"><div class="import-inner">
 <div class="import-row-head"><h2 id="importHeading">Import receipt</h2><button id="importClose" type="button" class="iconbtn" aria-label="Close import">×</button></div>
 <div id="importPaste" class="stack">
-<div class="import-step"><h3>1. Scan your receipt</h3><p class="hint">Paste the instructions into ChatGPT and attach a photo of your receipt.</p>
-<button id="copyImportPrompt" class="btn outline" type="button">Copy prompt &amp; open ChatGPT ↗</button>
-<button id="copyPromptOnly" class="import-text-btn" type="button">Using the ChatGPT app? Copy prompt only</button>
+<div class="import-stage-progress" aria-hidden="true"><span></span><span id="importStageSecond"></span></div>
+<p id="importStageLabel" class="import-mini" aria-live="polite">Step 1 of 2</p>
+<div id="importScanStage" class="stack">
+<div class="import-stage-hero"><span class="import-stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M4 12h16"/><path d="M9 7h6m-6 10h6"/></svg></span><h3>Scan your receipt</h3><p class="hint">Paste the copied prompt into ChatGPT and attach your receipt photo.</p></div>
+<button id="copyImportPrompt" class="btn primary" type="button">Copy prompt &amp; open ChatGPT ↗</button>
 <div id="importCopyStatus" class="import-mini" role="status" aria-live="polite"></div>
-<div id="importPromptFallback" hidden><label class="field"><span>Copy these instructions</span><textarea id="importPromptText" readonly spellcheck="false"></textarea></label></div>
-<a id="importWebLink" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT in a new tab ↗</a></div>
-<div class="import-step"><h3>2. Import your receipt</h3><p class="hint">Copy ChatGPT’s response and return to this Split tab.</p>
+<div id="importPromptFallback" class="stack" hidden><label class="field"><span>Copy these instructions</span><textarea id="importPromptText" readonly spellcheck="false"></textarea></label><button id="importManualContinue" class="btn outline" type="button">Continue to paste</button></div>
+<details id="importMore"><summary>More options</summary><div class="stack"><button id="copyPromptOnly" class="import-text-btn" type="button">Copy prompt only (ChatGPT app)</button><a id="importWebLink" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a><button id="importAlreadyHave" class="import-text-btn" type="button">I already have the receipt data</button></div></details>
+</div>
+<div id="importPasteStage" class="stack" hidden>
+<div class="import-stage-hero"><span class="import-stage-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 13h6m-3-3v6"/></svg></span><h3>Ready to import?</h3><p id="importPasteHint" class="hint">Copy the response from ChatGPT and tap below.</p></div>
 <button id="pasteImportReview" class="btn primary" type="button">Paste &amp; review receipt</button>
 <details id="importManual"><summary>Paste manually</summary><div class="stack"><label class="field"><span>Receipt data</span><textarea id="importJson" placeholder="Paste ChatGPT’s response here…" maxlength="150000" spellcheck="false"></textarea></label><button id="importParse" class="btn primary" type="button">Review receipt</button></div></details>
-<div id="importPasteError" class="notice" role="alert"></div></div>
-<p class="import-mini">Split processes pasted receipt data locally.</p>
+<div id="importPasteError" class="notice" role="alert"></div>
+<button id="importScanAgain" class="import-text-btn import-stage-back" type="button">← Scan again</button>
+</div>
 </div>
 <div id="importPreview" class="stack" hidden>
 <p class="hint">Compare with the receipt. Edit to correct amounts or assign people now; you can also assign them after importing.</p>
@@ -667,40 +673,58 @@ function refreshImport(clearApproval=true){
   $("importWarnings").hidden=!importDraft.warnings.length;$("importWarnings").textContent=importDraft.warnings.join("\n");$("importWarnings").style.whiteSpace="pre-line";
   return r;
 }
-let importSession=0;
+let importSession=0,importStage=1;
+function showImportStage(stage){
+  importStage=stage;
+  $("importScanStage").hidden=stage!==1;$("importPasteStage").hidden=stage!==2;
+  $("importStageSecond").dataset.active=String(stage===2);$("importStageLabel").textContent="Step "+stage+" of 2";
+  $("importMore").open=false;$("importDialog").scrollTop=0;
+}
+function readyToPaste(useApp=false){
+  $("importPasteHint").textContent=useApp?"Open the ChatGPT app, paste the prompt and attach your receipt. Copy the response and return here.":"Copy the response from ChatGPT and tap below.";
+  $("importManual").open=false;$("importPasteError").textContent="";showImportStage(2);
+}
 $("receiptImport").addEventListener("click",()=>{
-  importSession++;$("importManual").open=false;$("importPromptFallback").hidden=true;$("importCopyStatus").textContent="";$("pasteImportReview").disabled=false;
+  importSession++;showImportStage(1);$("copyImportPrompt").disabled=false;$("copyPromptOnly").disabled=false;$("importManual").open=false;$("importPromptFallback").hidden=true;$("importCopyStatus").textContent="";$("pasteImportReview").disabled=false;
   importDraft=null;$("copyImportPrompt").textContent="Copy prompt & open ChatGPT ↗";$("importJson").value="";$("importPasteError").textContent="";$("importPaste").hidden=false;$("importPreview").hidden=true;$("importDialog").showModal();
 });
 $("importClose").addEventListener("click",()=>$("importDialog").close());
 $("importDialog").addEventListener("close",()=>{importSession++;importDraft=null;});
 // Clipboard APIs run only on explicit button presses. No undocumented app scheme.
 function manualPromptCopy(){
-  $("importPromptFallback").hidden=false;$("importPromptText").value=RECEIPT_PROMPT;
+  $("importPromptFallback").hidden=false;$("importMore").open=true;$("importPromptText").value=RECEIPT_PROMPT;
   $("importPromptText").focus();$("importPromptText").select();
   $("importCopyStatus").textContent="Copy the selected instructions manually, then open ChatGPT.";
 }
 async function copyReceiptPrompt(openWeb){
   const session=importSession;
   $("importCopyStatus").textContent="";$("importPromptFallback").hidden=true;
+  $("copyImportPrompt").disabled=true;$("copyPromptOnly").disabled=true;
   let promise;
-  try{promise=navigator.clipboard.writeText(RECEIPT_PROMPT);}catch(_){manualPromptCopy();return;}
+  try{promise=navigator.clipboard.writeText(RECEIPT_PROMPT);}catch(_){$("copyImportPrompt").disabled=false;$("copyPromptOnly").disabled=false;manualPromptCopy();return;}
   // Open the normal HTTPS link during the tap, so Split remains in its own tab.
   // iOS decides whether to hand the link off to the native app.
   if(openWeb)try{$("importWebLink").click();}catch(_){}
   try{
     await promise;if(session!==importSession)return;
-    $("importCopyStatus").textContent=openWeb?"Prompt copied. Return to the Split tab after copying the response.":"Prompt copied. Switch to the ChatGPT app, then return to Safari.";
+    readyToPaste(!openWeb);
   }catch(_){if(session===importSession)manualPromptCopy();}
+  finally{if(session===importSession){$("copyImportPrompt").disabled=false;$("copyPromptOnly").disabled=false;}}
 }
 $("copyImportPrompt").addEventListener("click",()=>copyReceiptPrompt(true));
 $("copyPromptOnly").addEventListener("click",()=>copyReceiptPrompt(false));
+$("importAlreadyHave").addEventListener("click",()=>{importSession++;$("pasteImportReview").disabled=false;readyToPaste();});
+$("importManualContinue").addEventListener("click",()=>{importSession++;$("pasteImportReview").disabled=false;readyToPaste();});
+$("importScanAgain").addEventListener("click",()=>{
+  importSession++;$("pasteImportReview").disabled=false;$("copyImportPrompt").disabled=false;$("copyPromptOnly").disabled=false;
+  $("importCopyStatus").textContent="";$("importPromptFallback").hidden=true;$("importPasteError").textContent="";showImportStage(1);
+});
 async function pasteAndReview(){
   const session=importSession;
   $("importPasteError").textContent="";$("pasteImportReview").disabled=true;
   try{
     const raw=await navigator.clipboard.readText();
-    if(session!==importSession||$("importPaste").hidden)return;
+    if(session!==importSession||$("importPaste").hidden||importStage!==2)return;
     if(!raw.trim())throw Error("Clipboard is empty.");
     if(raw.length>150000)throw Error("Receipt data is too large.");
     $("importJson").value=raw;reviewPastedReceipt();
@@ -722,10 +746,10 @@ function reviewPastedReceipt(){
     for(const k of ["merchant","subtotal","tax","tip","total","billDiscount","billDiscountMode"])$("import"+k[0].toUpperCase()+k.slice(1)).value=importDraft[k];
     $("importPaste").hidden=true;$("importPreview").hidden=false;paintImportRows();const r=refreshImport();
     $("importAmounts").open=[r.printed,r.tax,r.tip,r.total,r.discount].some(v=>v===null);$("importDialog").scrollTop=0;
-  }catch(e){$("importManual").open=true;$("importPasteError").textContent=e.message;}
+  }catch(e){showImportStage(2);$("importManual").open=true;$("importPasteError").textContent=e.message;}
 }
 $("importParse").addEventListener("click",reviewPastedReceipt);
-$("importBack").addEventListener("click",()=>{$("importPaste").hidden=false;$("importPreview").hidden=true;$("importManual").open=true;});
+$("importBack").addEventListener("click",()=>{$("importPaste").hidden=false;$("importPreview").hidden=true;showImportStage(2);$("importManual").open=true;});
 $("importPreview").addEventListener("input",e=>{
   if(!importDraft)return;
   const t=e.target,d=t.dataset;
